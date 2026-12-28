@@ -3,29 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chiếc Hộp Kí Ức</title>
+  <title>Chiếc Hộp Ký Ức</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
 
   <style>
     /* =========================================
-       BẢNG MÀU ĐỒNG BỘ PHONG CÁCH ẢNH 1
+       BẢNG MÀU CHÍNH (TỪ ẢNH 1)
        ========================================= */
     :root {
       --pink: #ED83B0;      /* Hồng - Nhân vật */
       --teal: #258FA3;      /* Xanh teal - Chính sách / Nhấn */
-      --cream: #F8F4EC;     /* Kem - Nền giấy chính */
-      --soft-blue: #DCE8E5; /* Xanh nhạt - Khối phụ / loang màu nước */
+      --cream: #F8F4EC;     /* Kem - Nền chính */
+      --soft-blue: #DCE8E5; /* Xanh nhạt - Khối phụ */
       --charcoal: #303C42;  /* Than - Nội dung & viền */
       --white: #FFFFFF;
-
-      /* Màu thẻ đồ vật đặt trong hộp (lấy từ tông pastel hài hòa) */
-      --card-1: #F2D8A7;
-      --card-2: #B9D4CE;
-      --card-3: #EDB4CA;
-      --card-4: #C3C8E0;
-      --card-5: #E6BE9A;
     }
 
     * {
@@ -39,7 +32,7 @@
       color: var(--charcoal);
       line-height: 1.65;
       min-height: 100vh;
-      /* Nền giấy kem pha loang màu nước xanh nhạt giống ảnh 1 */
+      /* Nền giấy kem pha loang màu nước xanh nhạt giống ảnh bìa */
       background-color: var(--cream);
       background-image:
         radial-gradient(circle at 12% 10%, rgba(169, 206, 214, 0.55) 0%, transparent 45%),
@@ -53,13 +46,13 @@
       overflow: hidden;
     }
 
-    /* Khung viền nét đứt mảnh giống bố cục bìa ảnh 1 */
+    /* Khung viền nét đứt mảnh bao quanh */
     .editorial-frame {
       max-width: 960px;
       margin: 0 auto;
       border: 1.5px dashed rgba(48, 60, 66, 0.35);
       border-radius: 24px;
-      padding: 28px 28px 36px;
+      padding: 28px 28px 40px;
       background: rgba(255, 255, 255, 0.35);
       backdrop-filter: blur(2px);
       display: flex;
@@ -113,220 +106,193 @@
       box-shadow: 0 5px 0 var(--soft-blue);
     }
 
- /* =========================================
-   2. CHIẾC HỘP KÝ ỨC MỞ NẮP (NHÌN TỪ TRÊN XUỐNG)
-   ========================================= */
-.box-stage-header {
-  text-align: center;
-  margin-top: 4px;
-}
+    /* =========================================
+       2. CHIẾC HỘP KÝ ỨC MỞ NẮP (NHÌN TỪ TRÊN XUỐNG)
+       ========================================= */
+    .box-stage-header {
+      text-align: center;
+      margin-top: 4px;
+    }
 
-.box-stage-header h1 {
-  font-size: 1.75rem;
-  font-weight: 800;
-  letter-spacing: 0.8px;
-  color: var(--teal);
-  text-transform: uppercase;
-}
+    .box-stage-header h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: var(--teal);
+      text-transform: uppercase;
+    }
 
-.box-stage-header p {
-  font-size: 0.96rem;
-  color: var(--charcoal);
-  opacity: 0.85;
-  margin-top: 4px;
-}
+    .box-stage-header p {
+      font-size: 0.96rem;
+      color: var(--charcoal);
+      opacity: 0.85;
+      margin-top: 4px;
+    }
 
-.box-stage-header .hint-pill {
-  display: inline-block;
-  margin-top: 8px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--pink);
-  background: var(--white);
-  border: 1.5px solid var(--pink);
-  padding: 2px 14px;
-  border-radius: 999px;
-}
+    .box-stage-header .hint-pill {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--pink);
+      background: var(--white);
+      border: 1.5px solid var(--pink);
+      padding: 2px 14px;
+      border-radius: 999px;
+    }
 
-/* Sân khấu hộp mở nắp nhìn từ trên xuống */
-.topdown-box-scene {
-  position: relative;
-  width: 100%;
-  max-width: 720px;
-  margin: 44px auto 44px;
-  padding: 0 36px;
-}
+    /* Sân khấu hộp mở nắp nhìn từ trên xuống */
+    .topdown-box-scene {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      margin: 44px auto 44px;
+      padding: 0 36px;
+    }
 
-/* 4 cánh nắp hộp mở xòe ra xung quanh */
-.box-flap {
-  position: absolute;
-  background: #DFCBB2;
-  border: 2px solid #9E7B5A;
-  z-index: 1;
-  pointer-events: none;
-}
+    /* 4 cánh nắp hộp mở xòe ra xung quanh */
+    .box-flap {
+      position: absolute;
+      background: #DFCBB2;
+      border: 2px solid #9E7B5A;
+      z-index: 1;
+      pointer-events: none;
+    }
 
-.flap-top {
-  left: 24px;
-  right: 24px;
-  top: -36px;
-  height: 40px;
-  transform: perspective(360px) rotateX(48deg);
-  transform-origin: bottom center;
-  background: #E8D8C3;
-  border-radius: 6px 6px 0 0;
-}
+    .flap-top {
+      left: 24px;
+      right: 24px;
+      top: -36px;
+      height: 40px;
+      transform: perspective(360px) rotateX(48deg);
+      transform-origin: bottom center;
+      background: #E8D8C3;
+      border-radius: 6px 6px 0 0;
+    }
 
-.flap-bottom {
-  left: 24px;
-  right: 24px;
-  bottom: -36px;
-  height: 40px;
-  transform: perspective(360px) rotateX(-48deg);
-  transform-origin: top center;
-  background: #D5BE9F;
-  border-radius: 0 0 6px 6px;
-}
+    .flap-bottom {
+      left: 24px;
+      right: 24px;
+      bottom: -36px;
+      height: 40px;
+      transform: perspective(360px) rotateX(-48deg);
+      transform-origin: top center;
+      background: #D5BE9F;
+      border-radius: 0 0 6px 6px;
+    }
 
-.flap-left {
-  top: 10px;
-  bottom: 10px;
-  left: -4px;
-  width: 44px;
-  transform: perspective(360px) rotateY(-46deg);
-  transform-origin: right center;
-  background: #DEC8AC;
-  border-radius: 6px 0 0 6px;
-}
+    .flap-left {
+      top: 10px;
+      bottom: 10px;
+      left: -4px;
+      width: 44px;
+      transform: perspective(360px) rotateY(-46deg);
+      transform-origin: right center;
+      background: #DEC8AC;
+      border-radius: 6px 0 0 6px;
+    }
 
-.flap-right {
-  top: 10px;
-  bottom: 10px;
-  right: -4px;
-  width: 44px;
-  transform: perspective(360px) rotateY(46deg);
-  transform-origin: left center;
-  background: #CAAE8E;
-  border-radius: 0 6px 6px 0;
-}
+    .flap-right {
+      top: 10px;
+      bottom: 10px;
+      right: -4px;
+      width: 44px;
+      transform: perspective(360px) rotateY(46deg);
+      transform-origin: left center;
+      background: #CAAE8E;
+      border-radius: 0 6px 6px 0;
+    }
 
-/* Lòng hộp sâu ở giữa */
-.box-interior {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  height: 360px;
-  background: radial-gradient(circle at 50% 45%, #5C5046 0%, #3E352E 100%);
-  border: 10px solid #A88462;
-  border-radius: 8px;
-  box-shadow:
-    inset 0 18px 36px rgba(0, 0, 0, 0.55),
-    inset 0 0 0 2px rgba(255, 255, 255, 0.12),
-    0 20px 32px rgba(48, 60, 66, 0.18);
-  overflow: visible;
-}
+    /* Lòng hộp sâu ở giữa */
+    .box-interior {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 360px;
+      background: radial-gradient(circle at 50% 45%, #5C5046 0%, #3E352E 100%);
+      border: 10px solid #A88462;
+      border-radius: 8px;
+      box-shadow:
+        inset 0 18px 36px rgba(0, 0, 0, 0.55),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.12),
+        0 20px 32px rgba(48, 60, 66, 0.18);
+      overflow: visible;
+    }
 
-/* Từng món đồ (CHỈ CÓ ẢNH, KHÔNG KHUNG, KHÔNG NỀN) */
-.memory-item {
-  position: absolute;
-  background: transparent;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  outline: none;
-  transform: rotate(var(--tilt, 0deg));
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
-  z-index: 3;
-}
+    /* Từng món đồ (CHỈ CÓ ẢNH, KHÔNG KHUNG, KHÔNG NỀN) */
+    .memory-item {
+      position: absolute;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      outline: none;
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+      z-index: 3;
+    }
 
-.memory-item img {
-  width: 108px;
-  height: 108px;
-  object-fit: contain;
-  display: block;
-  /* Đổ bóng tự nhiên lên đáy hộp */
-  filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.52)) brightness(0.92);
-  transition: filter 0.28s ease, transform 0.28s ease;
-}
+    .memory-item img {
+      width: 108px;
+      height: 108px;
+      object-fit: contain;
+      display: block;
+      /* Đổ bóng tự nhiên lên đáy hộp */
+      filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.52)) brightness(0.92);
+      transition: filter 0.28s ease, transform 0.28s ease;
+    }
 
-/* Nhãn tên món đồ (ẩn mặc định, chỉ hiện khi hover) */
-.item-tooltip {
-  position: absolute;
-  bottom: -30px;
-  left: 50%;
-  transform: translateX(-50%) translateY(6px);
-  background: var(--charcoal);
-  color: var(--white);
-  font-family: 'Be Vietnam Pro', sans-serif;
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 4px 12px;
-  border-radius: 999px;
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  border: 1.5px solid var(--cream);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
-  transition: opacity 0.22s ease, transform 0.22s ease;
-}
+    /* Nhãn tên món đồ (ẩn mặc định, chỉ hiện khi hover) */
+    .item-tooltip {
+      position: absolute;
+      bottom: -30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(6px);
+      background: var(--charcoal);
+      color: var(--white);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      border: 1.5px solid var(--cream);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
 
-/* Hiệu ứng HOVER: sáng lên + thẳng lại + nổi lên + hiện tên */
-.memory-item:hover,
-.memory-item:focus-visible {
-  transform: translateY(-10px) rotate(0deg) scale(1.12);
-  z-index: 15;
-}
+    /* Hiệu ứng HOVER: sáng lên + thẳng lại + nổi lên + hiện tên */
+    .memory-item:hover,
+    .memory-item:focus-visible {
+      transform: translateY(-10px) rotate(0deg) scale(1.12);
+      z-index: 15;
+    }
 
-.memory-item:hover img,
-.memory-item:focus-visible img {
-  filter:
-    brightness(1.22)
-    drop-shadow(0 0 14px rgba(255, 245, 210, 0.9))
-    drop-shadow(0 14px 16px rgba(0, 0, 0, 0.45));
-}
+    .memory-item:hover img,
+    .memory-item:focus-visible img {
+      filter:
+        brightness(1.22)
+        drop-shadow(0 0 14px rgba(255, 245, 210, 0.9))
+        drop-shadow(0 14px 16px rgba(0, 0, 0, 0.45));
+    }
 
-.memory-item:hover .item-tooltip,
-.memory-item:focus-visible .item-tooltip {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
+    .memory-item:hover .item-tooltip,
+    .memory-item:focus-visible .item-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
 
-/* Vị trí sắp xếp tự nhiên trong lòng hộp nhìn từ trên xuống */
-.memory-item[data-pos="0"] { left: 7%;  top: 16%; --tilt: -14deg; }
-.memory-item[data-pos="1"] { left: 26%; top: 50%; --tilt: 9deg;   }
-.memory-item[data-pos="2"] { left: 43%; top: 18%; --tilt: -5deg;  }
-.memory-item[data-pos="3"] { left: 61%; top: 48%; --tilt: 12deg;  }
-.memory-item[data-pos="4"] { left: 77%; top: 16%; --tilt: -11deg; }
-
-@media (max-width: 720px) {
-  .topdown-box-scene {
-    margin: 24px auto;
-    padding: 0;
-  }
-  .box-flap {
-    display: none;
-  }
-  .box-interior {
-    height: auto;
-    padding: 26px 16px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 28px 20px;
-  }
-  .memory-item {
-    position: relative;
-    left: auto !important;
-    top: auto !important;
-  }
-  .memory-item img {
-    width: 92px;
-    height: 92px;
-  }
-}
+    /* Vị trí sắp xếp tự nhiên trong lòng hộp nhìn từ trên xuống */
+    .memory-item[data-pos="0"] { left: 7%;  top: 16%; --tilt: -14deg; }
+    .memory-item[data-pos="1"] { left: 26%; top: 50%; --tilt: 9deg;   }
+    .memory-item[data-pos="2"] { left: 43%; top: 18%; --tilt: -5deg;  }
+    .memory-item[data-pos="3"] { left: 61%; top: 48%; --tilt: 12deg;  }
+    .memory-item[data-pos="4"] { left: 77%; top: 16%; --tilt: -11deg; }
 
     /* =========================================
        3. POPUP OVERLAY (ĐÈ NỔI TOÀN MÀN HÌNH)
@@ -490,38 +456,33 @@
         text-align: center;
       }
 
-      .box-scene {
-        height: auto;
-        padding: 16px 8px;
+      .topdown-box-scene {
+        margin: 24px auto;
+        padding: 0;
       }
 
-      .box-svg {
+      .box-flap {
         display: none;
       }
 
-      .items-scattered {
-        position: static;
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 16px;
-        justify-items: center;
-        background: var(--soft-blue);
-        border: 2px dashed var(--charcoal);
-        border-radius: 24px;
-        padding: 20px 14px;
+      .box-interior {
+        height: auto;
+        padding: 26px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 28px 20px;
       }
 
-      .memory-tab {
+      .memory-item {
         position: relative;
         left: auto !important;
         top: auto !important;
-        width: 100%;
-        max-width: 145px;
-        height: 118px;
       }
 
-      .memory-tab[data-pos="4"] {
-        grid-column: span 2;
+      .memory-item img {
+        width: 92px;
+        height: 92px;
       }
 
       .detail-box {
@@ -564,31 +525,23 @@
     </div>
 
     <!-- =====================================
-         PHẦN 2: CHIẾC HỘP KÝ ỨC 3D & 5 ĐỒ VẬT ĐẶT LỘN XỘN
+         PHẦN 2: CHIẾC HỘP KÝ ỨC MỞ NẮP (NHÌN TỪ TRÊN XUỐNG)
          ===================================== -->
     <div class="box-stage-header">
       <h1>Chiếc hộp ký ức</h1>
       <p>Mỗi đồ vật lưu giữ một câu chuyện</p>
-      <span class="hint-pill">✦ Ấn vào từng đồ vật trong hộp để mở xem</span>
+      <span class="hint-pill">✦ Rê chuột để xem tên • Ấn vào đồ vật để mở xem</span>
     </div>
 
-    <div class="box-scene">
-      <!-- Nền chiếc hộp mở nắp 3D theo bố cục ảnh 2 -->
-      <svg class="box-svg" viewBox="0 0 800 410" preserveAspectRatio="none" aria-hidden="true">
-        <!-- Nắp hộp mở ra phía sau -->
-        <polygon points="400,58 615,58 708,185 400,145" fill="#E6D7C3" opacity="0.88" />
-        <!-- Viền ngoài miệng hộp -->
-        <polygon points="400,95 708,195 400,312 92,195" fill="#9E7B5A" />
-        <!-- Lòng hộp sâu màu trầm -->
-        <polygon points="400,126 648,196 400,278 152,196" fill="#463E38" />
-        <!-- Mặt trước trái của hộp -->
-        <polygon points="92,195 400,312 400,382 92,265" fill="#B59170" />
-        <!-- Mặt trước phải của hộp -->
-        <polygon points="708,195 400,312 400,382 708,265" fill="#967454" />
-      </svg>
+    <div class="topdown-box-scene">
+      <!-- 4 nắp hộp mở xòe ra xung quanh -->
+      <div class="box-flap flap-top"></div>
+      <div class="box-flap flap-bottom"></div>
+      <div class="box-flap flap-left"></div>
+      <div class="box-flap flap-right"></div>
 
-      <!-- 5 thẻ đồ vật lộn xộn sẽ tự render vào đây -->
-      <div class="items-scattered" id="items-grid"></div>
+      <!-- Lòng hộp chứa 5 đồ vật (chỉ hiện đồ, không khung) -->
+      <div class="box-interior" id="items-grid"></div>
     </div>
 
   </div>
@@ -631,8 +584,11 @@
         kicker: 'Ký ức 01 • Máy trợ thính',
         title: 'Máy trợ thính',
         subtitle: 'Những lần thăm khám không có lời giải',
-        icon: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M35 28 C18 28 18 68 35 68 C42 68 42 56 38 48 C35 42 35 34 40 30' fill='none' stroke='%23303C42' stroke-width='5' stroke-linecap='round'/><circle cx='35' cy='68' r='8' fill='%23ED83B0' stroke='%23303C42' stroke-width='3'/><path d='M65 28 C82 28 82 68 65 68 C58 68 58 56 62 48 C65 42 65 34 60 30' fill='none' stroke='%23303C42' stroke-width='5' stroke-linecap='round'/><circle cx='65' cy='68' r='8' fill='%23ED83B0' stroke='%23303C42' stroke-width='3'/></svg>",
+        // ★ THAY LINK ẢNH ICON PNG NỀN TRONG SUỐT
+        icon: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M35 28 C18 28 18 68 35 68 C42 68 42 56 38 48 C35 42 35 34 40 30' fill='none' stroke='%23F8F4EC' stroke-width='6' stroke-linecap='round'/><circle cx='35' cy='68' r='9' fill='%23ED83B0' stroke='%23303C42' stroke-width='3'/><path d='M65 28 C82 28 82 68 65 68 C58 68 58 56 62 48 C65 42 65 34 60 30' fill='none' stroke='%23F8F4EC' stroke-width='6' stroke-linecap='round'/><circle cx='65' cy='68' r='9' fill='%23ED83B0' stroke='%23303C42' stroke-width='3'/></svg>",
+        // ★ THAY LINK ẢNH KÝ ỨC 1
         photo: "https://placehold.co/600x500/DCE8E5/303C42?text=Anh+ky+uc+1%0A(May+tro+thinh)",
+        // ★ THAY NỘI DUNG MÔ TẢ 1
         description: "Từ khi Hiếu khoảng sáu tháng tuổi, mẹ Mai Anh nhận thấy con ít chú ý đến mẹ, không bắt chước và chậm phát triển ngôn ngữ. Gia đình nhiều lần đưa con đi khám nhưng chưa tìm được nguyên nhân. Gần hai tuổi, Hiếu từng được kết luận khiếm thính bẩm sinh. Cha mẹ mua máy trợ thính và mời giáo viên hỗ trợ trẻ khiếm thính về nhà. Tuy nhiên, anh khó chịu khi đeo máy và vẫn phản ứng với những âm thanh quen thuộc. Chiếc máy trợ thính đánh dấu một chặng đường tìm kiếm câu trả lời đầy hoang mang của gia đình."
       },
 
@@ -640,10 +596,13 @@
       {
         id: 'bach-khoa',
         kicker: 'Ký ức 02 • Bách khoa toàn thư bệnh trẻ em',
-        title: 'Bách khoa toàn thư',
+        title: 'Bách khoa toàn thư bệnh trẻ em',
         subtitle: '[Điền chú thích ngắn cho mục 2]',
+        // ★ THAY LINK ẢNH ICON PNG NỀN TRONG SUỐT
         icon: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='22' y='16' width='56' height='68' rx='6' fill='%23ED83B0' stroke='%23303C42' stroke-width='4'/><line x1='34' y1='16' x2='34' y2='84' stroke='%23303C42' stroke-width='4'/><rect x='42' y='32' width='26' height='8' rx='3' fill='%23F8F4EC'/></svg>",
+        // ★ THAY LINK ẢNH KÝ ỨC 2
         photo: "https://placehold.co/600x500/DCE8E5/303C42?text=Anh+ky+uc+2%0A(Bach+khoa+toan+thu)",
+        // ★ THAY NỘI DUNG MÔ TẢ 2
         description: "[Điền nội dung mô tả câu chuyện gắn với cuốn bách khoa toàn thư bệnh trẻ em tại đây...]"
       },
 
@@ -653,8 +612,11 @@
         kicker: 'Ký ức 03 • Giấy vẽ',
         title: 'Giấy vẽ',
         subtitle: '[Điền chú thích ngắn cho mục 3]',
+        // ★ THAY LINK ẢNH ICON PNG NỀN TRONG SUỐT
         icon: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='24' y='18' width='52' height='64' rx='4' fill='%23FFFFFF' stroke='%23303C42' stroke-width='4'/><circle cx='46' cy='46' r='10' fill='%23ED83B0'/><path d='M32 68 L50 52 L68 68 Z' fill='%23258FA3'/></svg>",
+        // ★ THAY LINK ẢNH KÝ ỨC 3
         photo: "https://placehold.co/600x500/DCE8E5/303C42?text=Anh+ky+uc+3%0A(Giay+ve)",
+        // ★ THAY NỘI DUNG MÔ TẢ 3
         description: "[Điền nội dung mô tả câu chuyện gắn với giấy vẽ tại đây...]"
       },
 
@@ -664,8 +626,11 @@
         kicker: 'Ký ức 04 • Băng urgo',
         title: 'Băng urgo',
         subtitle: '[Điền chú thích ngắn cho mục 4]',
+        // ★ THAY LINK ẢNH ICON PNG NỀN TRONG SUỐT
         icon: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g transform='rotate(-45 50 50)'><rect x='16' y='36' width='68' height='28' rx='12' fill='%23DCE8E5' stroke='%23303C42' stroke-width='4'/><rect x='38' y='36' width='24' height='28' fill='%23F8F4EC' stroke='%23303C42' stroke-width='3'/></g></svg>",
+        // ★ THAY LINK ẢNH KÝ ỨC 4
         photo: "https://placehold.co/600x500/DCE8E5/303C42?text=Anh+ky+uc+4%0A(Bang+urgo)",
+        // ★ THAY NỘI DUNG MÔ TẢ 4
         description: "[Điền nội dung mô tả câu chuyện gắn với băng urgo tại đây...]"
       },
 
@@ -675,14 +640,17 @@
         kicker: 'Ký ức 05 • Chìa khóa',
         title: 'Chìa khóa',
         subtitle: '[Điền chú thích ngắn cho mục 5]',
+        // ★ THAY LINK ẢNH ICON PNG NỀN TRONG SUỐT
         icon: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='34' cy='50' r='16' fill='%23ED83B0' stroke='%23303C42' stroke-width='4'/><circle cx='30' cy='50' r='5' fill='%23F8F4EC'/><path d='M50 50 L82 50 M70 50 L70 62 M80 50 L80 60' stroke='%23303C42' stroke-width='5' stroke-linecap='round'/></svg>",
+        // ★ THAY LINK ẢNH KÝ ỨC 5
         photo: "https://placehold.co/600x500/DCE8E5/303C42?text=Anh+ky+uc+5%0A(Chia+khoa)",
+        // ★ THAY NỘI DUNG MÔ TẢ 5
         description: "[Điền nội dung mô tả câu chuyện gắn với chiếc chìa khóa tại đây...]"
       }
     ];
 
     /* =====================================================================
-       SCRIPT XỬ LÝ MỞ POPUP & ĐÓNG VỀ CHIẾC HỘP KÝ ỨC
+       SCRIPT XỬ LÝ HIỂN THỊ ĐỒ VẬT & MỞ/ĐÓNG POPUP
        ===================================================================== */
     const gridEl = document.getElementById('items-grid');
     const overlayEl = document.getElementById('detail-overlay');
@@ -698,15 +666,13 @@
       gridEl.innerHTML = '';
       memories.forEach((item, index) => {
         const btn = document.createElement('button');
-        btn.className = 'memory-tab';
+        btn.className = 'memory-item';
         btn.setAttribute('data-pos', index);
         btn.setAttribute('type', 'button');
+        btn.setAttribute('aria-label', item.title);
         btn.innerHTML = `
-          <span class="tab-num">${index + 1}</span>
-          <div class="tab-icon-wrap">
-            <img src="${item.icon}" alt="${item.title}">
-          </div>
-          <span class="tab-title">${item.title}</span>
+          <img src="${item.icon}" alt="${item.title}">
+          <span class="item-tooltip">${item.title}</span>
         `;
         btn.addEventListener('click', () => openModal(index));
         gridEl.appendChild(btn);
@@ -724,10 +690,6 @@
       detailPhotoEl.alt = item.title;
       detailDescEl.textContent = item.description;
 
-      document.querySelectorAll('.memory-tab').forEach((btn, i) => {
-        btn.classList.toggle('active', i === index);
-      });
-
       overlayEl.classList.add('open');
       document.body.classList.add('modal-open');
     }
@@ -735,19 +697,24 @@
     function closeModal() {
       overlayEl.classList.remove('open');
       document.body.classList.remove('modal-open');
-      document.querySelectorAll('.memory-tab').forEach(btn => btn.classList.remove('active'));
     }
 
+    // Đóng khi bấm nút X
     closeBtnEl.addEventListener('click', closeModal);
+
+    // Đóng khi bấm ra vùng nền mờ bên ngoài box
     overlayEl.addEventListener('click', (e) => {
       if (e.target === overlayEl) closeModal();
     });
+
+    // Đóng khi nhấn phím Esc
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && overlayEl.classList.contains('open')) {
         closeModal();
       }
     });
 
+    // Khởi tạo
     renderTabs();
   </script>
 </body>
