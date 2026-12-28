@@ -309,25 +309,30 @@
     }
 
     /* --- TỪNG MÓN ĐỒ (CHỈ HIỆN ĐỒ, KHÔNG KHUNG, KHÔNG NỀN) --- */
-    .memory-item {
-      position: absolute;
-      background: transparent;
-      border: none;
-      padding: 0;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      outline: none;
-      opacity: 0;
-      transform: scale(0.75) rotate(var(--tilt, 0deg));
-      pointer-events: none;
-      transition:
-        opacity 0.4s ease 0.25s,
-        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.28s ease;
-      z-index: 3;
-    }
+   /* TĂNG KÍCH THƯỚC ĐỒ VẬT ĐỂ LẤP KÍN LÒNG HỘP */
+.memory-item img {
+  width: 165px;
+  height: 165px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.52)) brightness(0.92);
+  transition: filter 0.28s ease;
+}
+
+/* Căn lại vị trí 5 đồ vật để xếp đầy, đan xen kín lòng hộp */
+.memory-item[data-pos="0"] { left: 2%;  top: 6%;  --tilt: -12deg; }
+.memory-item[data-pos="1"] { left: 19%; top: 44%; --tilt: 8deg;   }
+.memory-item[data-pos="2"] { left: 36%; top: 10%; --tilt: -4deg;  }
+.memory-item[data-pos="3"] { left: 53%; top: 42%; --tilt: 11deg;  }
+.memory-item[data-pos="4"] { left: 69%; top: 8%;  --tilt: -9deg;  }
+
+/* Trên điện thoại vẫn giữ đồ to rõ */
+@media (max-width: 720px) {
+  .memory-item img {
+    width: 120px;
+    height: 120px;
+  }
+}
 
     .box-container.is-open .memory-item {
       opacity: 1;
