@@ -15,11 +15,11 @@
       --teal: #3d9aaa;
       --teal-soft: #d7eef2;
       --yellow: #f9d464;
-      --box-body: #e6c6a4;
-      --box-inner: #f5e5d2;
-      --box-flap-front: #eed1b1;
-      --box-flap-side: #d8b38e;
-      --box-border: #8b6a4e;
+      --box-body: #f5e5d2;
+      --box-inner: #ead2b5;
+      --box-flap-front: #ecd0b0;
+      --box-flap-side: #dfb98f;
+      --box-border: #7a583b;
       --line-dash: #aab4bc;
       --ink: #222222;
       --text-body: #333333;
@@ -34,43 +34,41 @@
     body {
       font-family: 'Quicksand', sans-serif;
       background-color: var(--bg-cream);
-      /* Nền giấy ảnh 1 (nếu chưa có file nen.png sẽ tự dùng màu kem + texture nhẹ) */
-      background-image:
-        radial-gradient(rgba(160, 140, 120, 0.08) 1px, transparent 0),
-        url('nền.png');
-      background-size: 24px 24px, cover;
+      background-image: url('nền.png');
+      background-size: cover;
       background-position: center;
+      background-repeat: repeat-y;
       color: var(--ink);
       min-height: 100vh;
       overflow-x: hidden;
     }
 
-    /* Khung dọc có 2 đường nét đứt hai bên như ảnh 1 */
+    /* Khung dọc có 2 đường nét đứt hai bên */
     .page-frame {
       position: relative;
       max-width: 980px;
       min-height: 100vh;
       margin: 0 auto;
-      padding: 36px 40px 64px;
+      padding: 36px 32px 72px;
       border-left: 1.5px dashed var(--line-dash);
       border-right: 1.5px dashed var(--line-dash);
     }
 
-    /* ================= 1. MASCOT & KHUNG DẪN (ảnh 9) ================= */
+    /* ================= 1. MASCOT & KHUNG DẪN ================= */
     .intro-area {
       position: relative;
       display: flex;
       align-items: center;
       max-width: 860px;
-      margin: 0 auto 42px;
+      margin: 0 auto 38px;
     }
 
     .mascot-img-wrap {
       position: relative;
       z-index: 2;
-      width: 220px;
+      width: 210px;
       flex-shrink: 0;
-      margin-right: -48px;
+      margin-right: -46px;
       filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.08));
     }
 
@@ -82,10 +80,10 @@
 
     .intro-bubble {
       flex: 1;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       border: 1.8px solid var(--ink);
       border-radius: 38px;
-      padding: 28px 34px 28px 64px;
+      padding: 26px 32px 26px 62px;
       font-size: 16px;
       font-weight: 500;
       line-height: 1.65;
@@ -93,14 +91,13 @@
       box-shadow: 0 8px 24px rgba(61, 154, 170, 0.06);
     }
 
-   /* ================= 2. KHU VỰC HỘP KÝ ỨC ================= */
+    /* ================= 2. KHU VỰC HỘP KÝ ỨC ================= */
     .box-stage {
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 10px 0 40px;
-      perspective: 1400px;
+      padding: 6px 0 40px;
     }
 
     .box-heading {
@@ -110,7 +107,7 @@
       color: var(--pink);
       text-shadow: 0 4px 0 rgba(255, 255, 255, 0.95), 0 6px 14px rgba(244, 134, 181, 0.35);
       letter-spacing: 0.5px;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       text-align: center;
     }
 
@@ -118,81 +115,126 @@
       font-family: 'Lora', serif;
       font-size: 17px;
       color: var(--teal);
-      margin-bottom: 22px;
+      margin-bottom: 54px;
       text-align: center;
     }
 
-    /* Thu gọn chiều ngang hộp cho vuông vắn hơn giống hình vẽ tay */
+    /* Khung chứa hộp + 4 cánh mở ra 4 phía */
     .memory-box-scene {
       position: relative;
       width: 100%;
-      max-width: 600px;
-      height: 390px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      max-width: 560px;
+      height: 360px;
       cursor: pointer;
+      perspective: 1400px;
     }
 
+    /* Lòng hộp chính ở giữa */
     .box-shell {
       position: relative;
       width: 100%;
-      height: 370px;
-      background: linear-gradient(180deg, #f3e0c9 0%, #fbf0e1 100%);
-      border: 4px solid var(--box-border);
-      border-radius: 14px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--box-inner) 0%, var(--box-body) 100%);
+      border: 3.5px solid var(--box-border);
       box-shadow:
-        inset 0 22px 36px rgba(139, 106, 78, 0.22),
-        0 18px 34px rgba(92, 62, 42, 0.16);
-      overflow: visible;
+        inset 0 18px 34px rgba(122, 88, 59, 0.2),
+        0 18px 36px rgba(92, 62, 42, 0.14);
+      z-index: 5;
     }
 
-    /* 4 cánh hộp gập ra 4 phía khi mở */
+    /* --- 4 CÁNH HỘP MỞ RA 4 PHÍA VÀ GẬP XUỐNG --- */
     .flap {
       position: absolute;
       background: var(--box-flap-front);
       border: 3px solid var(--box-border);
-      transition: transform 0.85s cubic-bezier(0.32, 0.04, 0.18, 1), opacity 0.45s ease 0.25s;
-      transform-style: preserve-3d;
+      transition: transform 0.75s cubic-bezier(0.28, 0.08, 0.2, 1), opacity 0.45s ease;
       z-index: 20;
     }
 
+    /* Trạng thái ĐÓNG: 2 cánh trái/phải khép kín ở giữa che lòng hộp */
     .flap-left {
-      top: 0; left: 0;
-      width: 50%; height: 100%;
-      border-radius: 10px 2px 2px 10px;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 100%;
       transform-origin: left center;
-      background: linear-gradient(135deg, #f0d4b6 0%, #e4be95 100%);
+      background: linear-gradient(135deg, #f2d8bb 0%, #e5c097 100%);
     }
 
     .flap-right {
-      top: 0; right: 0;
-      width: 50%; height: 100%;
-      border-radius: 2px 10px 10px 2px;
+      top: 0;
+      right: 0;
+      width: 50%;
+      height: 100%;
       transform-origin: right center;
-      background: linear-gradient(225deg, #f0d4b6 0%, #e4be95 100%);
+      background: linear-gradient(225deg, #f2d8bb 0%, #e5c097 100%);
     }
 
+    /* Cánh trên & dưới ẩn bên trong khi đóng, bung ra 2 phía khi mở */
     .flap-top {
-      top: 0; left: 0;
-      width: 100%; height: 22%;
-      background: var(--box-flap-side);
-      border-radius: 10px 10px 0 0;
-      transform-origin: top center;
-      z-index: 18;
+      left: 0;
+      top: -64px;
+      width: 100%;
+      height: 64px;
+      background: linear-gradient(0deg, #e7c39a 0%, #d8ad7f 100%);
+      clip-path: polygon(6% 0%, 94% 0%, 100% 100%, 0% 100%);
+      transform-origin: bottom center;
+      transform: rotateX(90deg);
       opacity: 0;
+      z-index: 4;
     }
 
     .flap-bottom {
-      bottom: 0; left: 0;
-      width: 100%; height: 22%;
-      background: linear-gradient(180deg, #e7c29a 0%, #d9ae82 100%);
-      border-radius: 0 0 10px 10px;
-      transform-origin: bottom center;
-      z-index: 19;
+      left: 0;
+      bottom: -68px;
+      width: 100%;
+      height: 68px;
+      background: linear-gradient(180deg, #e7c39a 0%, #d4a776 100%);
+      clip-path: polygon(0% 0%, 100% 0%, 93% 100%, 7% 100%);
+      transform-origin: top center;
+      transform: rotateX(-90deg);
       opacity: 0;
+      z-index: 4;
     }
 
+    /* Cánh trái & phải khi mở bung ra ngoài giống hình vẽ tay */
+    .memory-box-scene.is-open {
+      cursor: default;
+    }
+
+    .memory-box-scene.is-open .flap-left {
+      width: 66px;
+      left: -66px;
+      background: linear-gradient(270deg, #e7c39a 0%, #d6aa7b 100%);
+      clip-path: polygon(0% 8%, 100% 0%, 100% 100%, 0% 92%);
+      transform: rotateY(-12deg);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .memory-box-scene.is-open .flap-right {
+      width: 66px;
+      right: -66px;
+      background: linear-gradient(90deg, #e7c39a 0%, #d6aa7b 100%);
+      clip-path: polygon(0% 0%, 100% 8%, 100% 92%, 0% 100%);
+      transform: rotateY(12deg);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .memory-box-scene.is-open .flap-top {
+      opacity: 1;
+      transform: rotateX(22deg);
+      pointer-events: none;
+    }
+
+    .memory-box-scene.is-open .flap-bottom {
+      opacity: 1;
+      transform: rotateX(-24deg);
+      pointer-events: none;
+    }
+
+    /* Nhãn "Hộp ký ức" màu hồng nằm trên mặt hộp đóng */
     .box-cover-label {
       position: absolute;
       inset: 0;
@@ -202,62 +244,40 @@
       align-items: center;
       justify-content: center;
       pointer-events: none;
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      transition: opacity 0.3s ease, transform 0.3s ease;
     }
 
     .cover-pill {
       background: rgba(255, 252, 246, 0.96);
       border: 2.5px solid var(--pink);
       border-radius: 22px;
-      padding: 14px 32px;
+      padding: 14px 34px;
       text-align: center;
       box-shadow: 0 10px 22px rgba(244, 134, 181, 0.25);
     }
 
     .cover-pill .title {
       font-family: 'Fredoka', sans-serif;
-      font-size: 30px;
+      font-size: 32px;
       font-weight: 700;
       color: var(--pink);
       line-height: 1.15;
     }
 
     .cover-pill .sub {
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--teal);
       margin-top: 4px;
     }
 
-    /* Khi MỞ: 4 cánh mở bung ra 4 cạnh giống hình vẽ tay */
-    .memory-box-scene.is-open { cursor: default; }
     .memory-box-scene.is-open .box-cover-label {
       opacity: 0;
-      transform: translateY(-14px) scale(0.95);
-    }
-    .memory-box-scene.is-open .flap-left {
-      transform: rotateY(-130deg);
-      opacity: 0.7;
-      pointer-events: none;
-    }
-    .memory-box-scene.is-open .flap-right {
-      transform: rotateY(130deg);
-      opacity: 0.7;
-      pointer-events: none;
-    }
-    .memory-box-scene.is-open .flap-top {
-      opacity: 0.7;
-      transform: rotateX(125deg);
-      pointer-events: none;
-    }
-    .memory-box-scene.is-open .flap-bottom {
-      opacity: 0.85;
-      transform: rotateX(-125deg);
-      pointer-events: none;
+      transform: scale(0.92);
     }
 
     /* ================= 3. 5 MÓN ĐỒ KÍN HỘP NHƯ HÌNH VẼ TAY ================= */
-    .items-zigzag {
+    .items-wrap {
       position: relative;
       width: 100%;
       height: 100%;
@@ -271,11 +291,11 @@
       justify-content: center;
       cursor: pointer;
       opacity: 0;
-      transform: scale(0.85);
+      transform: scale(0.84);
       pointer-events: none;
       transition:
-        opacity 0.45s ease,
-        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.4s ease,
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
         filter 0.25s ease;
     }
 
@@ -283,7 +303,7 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      mix-blend-mode: multiply;
+      display: block;
       filter:
         drop-shadow(2px 0 0 #fff)
         drop-shadow(-2px 0 0 #fff)
@@ -293,64 +313,61 @@
       transition: filter 0.25s ease;
     }
 
-    /* Chìa khóa bỏ viền trắng để không bị khung vuông */
-    .item-3 img { filter: none; }
-
     .memory-box-scene.is-open .memory-item {
       opacity: 1;
       transform: scale(1);
       pointer-events: auto;
     }
 
-    /* Xếp chồng kín đúng 5 vị trí như phác thảo đỏ trong ảnh 1 */
-    .item-6 { /* Trái trên - Máy trợ thính */
-      width: 215px;
-      height: 215px;
+    /* 5 vị trí xếp chồng kín đúng phác thảo đỏ */
+    .item-27 { /* Trái trên - Máy trợ thính */
+      width: 210px;
+      height: 210px;
       left: 3%;
-      top: 0%;
+      top: -2%;
       z-index: 2;
-      transition-delay: 0.1s;
+      transition-delay: 0.12s;
     }
-    .item-7 { /* Trái dưới - Sách bách khoa */
-      width: 235px;
-      height: 235px;
+    .item-28 { /* Trái dưới - Sách bách khoa */
+      width: 225px;
+      height: 225px;
       left: 2%;
       bottom: -2%;
       z-index: 4;
-      transition-delay: 0.16s;
+      transition-delay: 0.18s;
     }
-    .item-5 { /* Giữa - Giấy vẽ */
-      width: 225px;
-      height: 225px;
-      left: 31%;
+    .item-29 { /* Giữa - Giấy vẽ */
+      width: 220px;
+      height: 220px;
+      left: 30%;
       top: 22%;
       z-index: 3;
-      transition-delay: 0.22s;
+      transition-delay: 0.24s;
     }
-    .item-4 { /* Phải dưới - Băng urgo */
-      width: 230px;
-      height: 230px;
-      right: 12%;
-      bottom: 0%;
+    .item-30 { /* Phải dưới - Băng urgo */
+      width: 220px;
+      height: 220px;
+      right: 11%;
+      bottom: -1%;
       z-index: 5;
-      transition-delay: 0.28s;
+      transition-delay: 0.3s;
     }
-    .item-3 { /* Phải trên - Chìa khóa */
-      width: 195px;
-      height: 195px;
+    .item-31 { /* Phải trên - Chìa khóa */
+      width: 185px;
+      height: 185px;
       right: 0%;
-      top: 4%;
+      top: 3%;
       z-index: 1;
-      transition-delay: 0.34s;
+      transition-delay: 0.36s;
     }
 
-    /* CHỈ HIỆN TÊN KHI HOVER (ẩn mặc định) */
+    /* CHỈ HIỆN TÊN KHI HOVER */
     .item-label {
       position: absolute;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%) scale(0.9);
-      background: rgba(61, 154, 170, 0.94);
+      background: rgba(61, 154, 170, 0.95);
       color: #fff;
       font-size: 13.5px;
       font-weight: 700;
@@ -360,8 +377,8 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
       z-index: 40;
     }
 
@@ -385,11 +402,11 @@
       transform: translate(-50%, -50%) scale(1);
     }
 
-    /* Nút đóng hộp lại đặt xuống dưới rõ ràng */
+    /* Nút đóng hộp lại */
     .reset-btn {
       position: relative;
       z-index: 30;
-      margin-top: 56px;
+      margin-top: 90px;
       background: #fff;
       border: 1.5px solid var(--teal);
       color: var(--teal);
@@ -403,9 +420,18 @@
       pointer-events: none;
       transition: all 0.25s ease;
     }
-    .reset-btn.visible { opacity: 1; pointer-events: auto; }
-    .reset-btn:hover { background: var(--teal); color: #fff; }
-    /* ================= 4. BOX THÔNG TIN TRÙM LÊN KHUNG (ảnh 8) ================= */
+
+    .reset-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .reset-btn:hover {
+      background: var(--teal);
+      color: #fff;
+    }
+
+    /* ================= 4. BOX THÔNG TIN (POPUP) ================= */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -511,7 +537,6 @@
       gap: 26px;
     }
 
-    /* Khung ảnh dáng blob như ảnh 8 */
     .modal-photo-blob {
       width: 250px;
       height: 230px;
@@ -523,10 +548,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--teal);
-      font-size: 13px;
-      font-weight: 600;
-      text-align: center;
     }
 
     .modal-photo-blob img {
@@ -545,20 +566,26 @@
       text-align: justify;
     }
 
-    /* Responsive trên điện thoại */
+    /* ================= 5. RESPONSIVE ĐIỆN THOẠI ================= */
     @media (max-width: 720px) {
       .page-frame { padding: 24px 16px 48px; }
       .intro-area { flex-direction: column; }
       .mascot-img-wrap { width: 150px; margin-right: 0; margin-bottom: -24px; }
       .intro-bubble { padding: 34px 20px 22px; font-size: 14.5px; text-align: center; }
-      .memory-box-scene { height: 320px; }
-      .box-shell { height: 260px; }
-      .memory-item { width: 82px !important; height: 82px !important; }
-      .item-6 { left: 2%; top: 14%; }
-      .item-7 { left: 21%; bottom: 12%; }
-      .item-5 { left: 40%; top: 12%; }
-      .item-4 { left: 59%; bottom: 14%; }
-      .item-3 { right: 2%; top: 14%; }
+
+      .memory-box-scene { max-width: 310px; height: 240px; }
+      .flap-top { top: -36px; height: 36px; }
+      .flap-bottom { bottom: -38px; height: 38px; }
+      .memory-box-scene.is-open .flap-left { width: 34px; left: -34px; }
+      .memory-box-scene.is-open .flap-right { width: 34px; right: -34px; }
+
+      .item-27 { width: 122px; height: 122px; left: 2%; top: -2%; }
+      .item-28 { width: 132px; height: 132px; left: 1%; bottom: -2%; }
+      .item-29 { width: 128px; height: 128px; left: 30%; top: 20%; }
+      .item-30 { width: 128px; height: 128px; right: 10%; bottom: -1%; }
+      .item-31 { width: 108px; height: 108px; right: -1%; top: 4%; }
+
+      .reset-btn { margin-top: 56px; }
       .modal-card { border-radius: 28px; padding: 22px 20px; }
       .modal-body { flex-direction: column; }
       .modal-photo-blob { width: 190px; height: 175px; }
@@ -568,11 +595,10 @@
 <body>
 
   <main class="page-frame">
-    <!-- 1. Mascot & khung dẫn (ảnh 9) -->
+    <!-- 1. Mascot & khung dẫn -->
     <section class="intro-area">
       <div class="mascot-img-wrap">
-        <!-- Thay bằng link ảnh mascot PNG tách nền của bạn -->
-        <img src="26.png" alt="Mascot dẫn chuyện" onerror="this.style.opacity='0.2'">
+        <img src="mascot.png" alt="Mascot dẫn chuyện" onerror="this.style.opacity='0.2'">
       </div>
       <div class="intro-bubble">
         Một chiếc máy trợ thính, một cuốn sách, những trang giấy vẽ, miếng băng urgo và chiếc chìa khóa căn hộ. Mỗi đồ vật lưu giữ một chặng đường trưởng thành của Hiếu, cũng là dấu mốc của những năm tháng gia đình phải dành thời gian, công sức để tìm kiếm sự hỗ trợ phù hợp cho anh. Hãy mở hộp ký ức và chọn từng đồ vật để khám phá câu chuyện.
@@ -585,42 +611,44 @@
       <p class="box-subheading">Hành trình 20 năm của Hiếu</p>
 
       <div class="memory-box-scene" id="memoryBox" role="button" tabindex="0" aria-label="Mở hộp ký ức">
+        <!-- Cánh trên & dưới -->
+        <div class="flap flap-top"></div>
+        <div class="flap flap-bottom"></div>
+
+        <!-- Lòng hộp chính -->
         <div class="box-shell">
-          <!-- 5 món đồ xếp ziczac trái → phải: 6, 7, 5, 4, 3 -->
-          <div class="items-zigzag">
-            <div class="memory-item item-6" data-id="may-tro-thinh" tabindex="0">
+          <div class="items-wrap">
+            <div class="memory-item item-27" data-id="may-tro-thinh" tabindex="0">
               <img src="27.png" alt="Máy trợ thính">
               <span class="item-label">Máy trợ thính</span>
             </div>
 
-            <div class="memory-item item-7" data-id="sach" tabindex="0">
-              <img src="28.png" alt="Sách bách khoa toàn thư bệnh trẻ em">
+            <div class="memory-item item-28" data-id="sach" tabindex="0">
+              <img src="28.png" alt="Sách bách khoa">
               <span class="item-label">Sách bách khoa</span>
             </div>
 
-            <div class="memory-item item-5" data-id="tranh" tabindex="0">
+            <div class="memory-item item-29" data-id="tranh" tabindex="0">
               <img src="29.png" alt="Giấy vẽ">
               <span class="item-label">Giấy vẽ</span>
             </div>
 
-            <div class="memory-item item-4" data-id="urgo" tabindex="0">
+            <div class="memory-item item-30" data-id="urgo" tabindex="0">
               <img src="30.png" alt="Băng urgo">
               <span class="item-label">Băng urgo</span>
             </div>
 
-            <div class="memory-item item-3" data-id="chia-khoa" tabindex="0">
+            <div class="memory-item item-31" data-id="chia-khoa" tabindex="0">
               <img src="31.png" alt="Chìa khóa">
               <span class="item-label">Chìa khóa</span>
             </div>
           </div>
 
-          <!-- 4 cánh hộp gập xuống đáy khi mở -->
-          <div class="flap flap-top"></div>
-          <div class="flap flap-bottom"></div>
+          <!-- 2 cánh trái/phải che mặt hộp lúc đóng, mở bung sang 2 bên -->
           <div class="flap flap-left"></div>
           <div class="flap flap-right"></div>
 
-          <!-- Nhãn chữ hồng trên mặt hộp đóng -->
+          <!-- Nhãn màu hồng trên hộp đóng -->
           <div class="box-cover-label">
             <div class="cover-pill">
               <div class="title">Hộp ký ức</div>
@@ -634,7 +662,7 @@
     </section>
   </main>
 
-  <!-- 3. Box thông tin trùm lên khung hình (ảnh 8) -->
+  <!-- 3. Box thông tin (popup) -->
   <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <button class="modal-close" id="modalClose" aria-label="Đóng">&times;</button>
@@ -650,7 +678,7 @@
       </div>
 
       <div class="modal-body">
-        <div class="modal-photo-blob" id="modalPhotoWrap">
+        <div class="modal-photo-blob">
           <img id="modalPhoto" src="" alt="Ảnh tư liệu">
         </div>
         <p class="modal-text" id="modalText"></p>
@@ -659,7 +687,6 @@
   </div>
 
   <script>
-    // Dữ liệu từng món đồ (thay đường dẫn photo bằng ảnh tư liệu thật của bạn)
     const memoryData = {
       'may-tro-thinh': {
         icon: '27.png',
@@ -710,7 +737,6 @@
     const modalPhoto = document.getElementById('modalPhoto');
     const modalText = document.getElementById('modalText');
 
-    // Mở hộp 4 cánh gập xuống dưới
     function openBox() {
       if (!memoryBox.classList.contains('is-open')) {
         memoryBox.classList.add('is-open');
@@ -734,7 +760,6 @@
       resetBtn.classList.remove('visible');
     });
 
-    // Mở popup thông tin khi bấm vào từng món đồ
     items.forEach(item => {
       item.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -755,7 +780,6 @@
       });
     });
 
-    // Đóng popup quay lại hộp đang mở
     function closeModal() {
       modalOverlay.classList.remove('is-visible');
       modalOverlay.setAttribute('aria-hidden', 'true');
