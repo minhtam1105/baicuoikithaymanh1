@@ -38,29 +38,30 @@
       overflow-x: hidden;
     }
 
-    /* Thanh điều hướng nhỏ cố định ở trên cùng */
+    /* Thanh điều hướng cố định phía trên */
     .emag-nav {
       position: sticky;
       top: 0;
       z-index: 100;
       display: flex;
+      flex-wrap: wrap;
       justify-content: center;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       padding: 12px 16px;
-      background: rgba(250, 247, 240, 0.92);
+      background: rgba(250, 247, 240, 0.94);
       backdrop-filter: blur(8px);
       border-bottom: 1.5px dashed var(--line-dash);
     }
 
     .emag-nav a {
       text-decoration: none;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--teal);
       background: #fff;
       border: 1.5px solid var(--teal);
-      padding: 6px 16px;
+      padding: 6px 14px;
       border-radius: 999px;
       transition: all 0.2s ease;
     }
@@ -71,16 +72,20 @@
       color: #fff;
     }
 
-    /* Khung tổng hợp chứa các chương */
     .emag-container {
       width: 100%;
-      max-width: 1200px;
+      max-width: 1280px;
       margin: 0 auto;
     }
 
     .chapter-section {
       position: relative;
       width: 100%;
+      border-bottom: 1.5px dashed var(--line-dash);
+    }
+
+    .chapter-section:last-child {
+      border-bottom: none;
     }
 
     .chapter-frame {
@@ -88,36 +93,60 @@
       border: none;
       display: block;
       background: transparent;
-      min-height: 100vh;
+      min-height: 760px;
     }
   </style>
 </head>
 <body>
 
-  <!-- Thanh chuyển chương nhanh -->
-  <nav class="emag-nav" aria-label="Điều hướng chương">
-    <a href="#chuong-1">Chương 1</a>
-    <a href="#chuong-2">Chương 2: Hộp ký ức</a>
+  <!-- Menu chuyển nhanh giữa các phần -->
+  <nav class="emag-nav" aria-label="Điều hướng bài báo">
+    <a href="#bai-bao">Bài báo chính</a>
+    <a href="#hop-ky-uc">Hộp ký ức</a>
+    <a href="#sach-chinh-sach">Sách chính sách VN</a>
+    <a href="#ban-do-the-gioi">Bản đồ thế giới</a>
   </nav>
 
   <main class="emag-container">
-    <!-- Chương 1 -->
-    <section id="chuong-1" class="chapter-section">
+    <!-- 1. Bài báo chính (Canva export) -->
+    <section id="bai-bao" class="chapter-section">
       <iframe
-        src="chuong1.html"
+        src="Bài báo.html"
         class="chapter-frame"
-        title="Chương 1"
+        title="Bài báo chính"
         scrolling="no"
         onload="autoResizeIframe(this)">
       </iframe>
     </section>
 
-    <!-- Chương 2: Hộp ký ức -->
-    <section id="chuong-2" class="chapter-section">
+    <!-- 2. Tương tác: Hộp ký ức -->
+    <section id="hop-ky-uc" class="chapter-section">
       <iframe
         src="chuong2hopkiuc.html"
         class="chapter-frame"
-        title="Chương 2 - Hộp ký ức"
+        title="Hộp ký ức – Hành trình 20 năm của Hiếu"
+        scrolling="no"
+        onload="autoResizeIframe(this)">
+      </iframe>
+    </section>
+
+    <!-- 3. Tương tác: Quyển sách chính sách Việt Nam -->
+    <section id="sach-chinh-sach" class="chapter-section">
+      <iframe
+        src="quyen_sach_chinh_sach_nguoi_tu_ky_viet_nam.html"
+        class="chapter-frame"
+        title="Hành trình chính sách dành cho người tự kỷ tại Việt Nam (2010–2026)"
+        scrolling="no"
+        onload="autoResizeIframe(this)">
+      </iframe>
+    </section>
+
+    <!-- 4. Tương tác: Bản đồ chính sách thế giới -->
+    <section id="ban-do-the-gioi" class="chapter-section">
+      <iframe
+        src="ban_do_chinh_sach_the_gioi.html"
+        class="chapter-frame"
+        title="Bản đồ chính sách hỗ trợ người tự kỷ trên thế giới"
         scrolling="no"
         onload="autoResizeIframe(this)">
       </iframe>
@@ -125,7 +154,7 @@
   </main>
 
   <script>
-    // Tự động chỉnh chiều cao iframe khớp với nội dung từng chương
+    // Tự động giãn chiều cao từng iframe khớp với nội dung (dùng Live Server trên VS Code để không bị chặn CORS)
     function autoResizeIframe(iframe) {
       try {
         const doc = iframe.contentDocument || iframe.contentWindow.document;
@@ -142,13 +171,12 @@
         };
 
         updateHeight();
-        // Theo dõi khi người đọc mở hộp hoặc thay đổi kích thước màn hình
         const observer = new ResizeObserver(updateHeight);
         observer.observe(doc.body);
         window.addEventListener('resize', updateHeight);
       } catch (e) {
-        // Dự phòng nếu trình duyệt chặn đọc nội dung iframe khi mở local file://
-        iframe.style.minHeight = '1050px';
+        // Chiều cao dự phòng nếu mở trực tiếp bằng file://
+        iframe.style.height = '900px';
       }
     }
   </script>
