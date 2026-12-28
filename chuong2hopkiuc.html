@@ -1,1 +1,293 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chiếc Hộp Kí Ức</title>
+  <!-- Font chữ tiếng Việt bo tròn, thân thiện -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+  <style>
+    /* =========================================
+       BẢNG MÀU TỪ ẢNH 1 (DỄ CHỈNH SỬA TẠI ĐÂY)
+       ========================================= */
+    :root {
+      --pink: #ED83B0;      /* Hồng - Nhân vật */
+      --teal: #258FA3;      /* Xanh teal - Chính sách / Active */
+      --cream: #F8F4EC;     /* Kem - Nền chính */
+      --soft-blue: #DCE8E5; /* Xanh nhạt - Khối phụ */
+      --charcoal: #303C42;  /* Than - Nội dung & viền */
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: var(--cream);
+      color: var(--charcoal);
+      line-height: 1.65;
+      padding: 24px 16px;
+    }
+
+    .memory-wrapper {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* =========================================
+       1. PHẦN MASCOT & LỜI GIỚI THIỆU
+       ========================================= */
+    .intro-section {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .mascot-box {
+      flex: 0 0 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .mascot-box img {
+      width: 160px;
+      height: 160px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 12px rgba(48, 60, 66, 0.12));
+      transition: transform 0.3s ease;
+    }
+
+    .mascot-box img:hover {
+      transform: rotate(-4deg) scale(1.04);
+    }
+
+    .mascot-label {
+      margin-top: 6px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--charcoal);
+      letter-spacing: 0.3px;
+    }
+
+    .intro-bubble {
+      flex: 1;
+      background: var(--white);
+      border: 2.5px solid var(--charcoal);
+      border-radius: 36px;
+      padding: 24px 30px;
+      font-size: 0.98rem;
+      color: var(--charcoal);
+      box-shadow: 0 6px 0 var(--soft-blue);
+    }
+
+    /* =========================================
+       2. HÀNG 5 CHIẾC HỘP KÍ ỨC
+       ========================================= */
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .memory-tab {
+      background: var(--white);
+      border: 2.5px solid var(--charcoal);
+      border-radius: 28px;
+      padding: 14px 10px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      text-align: center;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      font-family: inherit;
+      color: var(--charcoal);
+    }
+
+    .memory-tab:hover {
+      transform: translateY(-4px);
+      background-color: var(--soft-blue);
+      box-shadow: 0 6px 0 var(--charcoal);
+    }
+
+    .memory-tab.active {
+      background-color: var(--pink);
+      color: var(--white);
+      border-color: var(--charcoal);
+      box-shadow: 0 6px 0 var(--charcoal);
+      transform: translateY(-4px);
+    }
+
+    /* Đổi màu nền xen kẽ khi active cho sinh động (tùy chọn) */
+    .memory-tab[data-theme="teal"].active {
+      background-color: var(--teal);
+      color: var(--white);
+    }
+
+    .tab-icon-wrap {
+      width: 68px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--cream);
+      border-radius: 50%;
+      padding: 8px;
+      border: 2px solid var(--charcoal);
+    }
+
+    .tab-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .tab-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    /* =========================================
+       3. BOX THÔNG TIN CHI TIẾT
+       ========================================= */
+    .detail-box {
+      background: var(--white);
+      border: 2.5px solid var(--charcoal);
+      border-radius: 36px;
+      padding: 28px 34px;
+      box-shadow: 0 8px 0 var(--soft-blue);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .detail-box.switching {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .detail-header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .detail-icon-circle {
+      flex: 0 0 86px;
+      height: 86px;
+      border: 2.5px solid var(--charcoal);
+      border-radius: 50%;
+      background: var(--soft-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .detail-icon-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .detail-titles h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--charcoal);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .detail-titles .subtitle {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--teal);
+    }
+
+    .detail-body {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    /* Khung ảnh bo cong mềm (dạng blob giống ảnh 2) */
+    .detail-photo-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3.4;
+      overflow: hidden;
+      border-radius: 62% 38% 46% 54% / 60% 63% 37% 40%;
+      border: 3px solid var(--charcoal);
+      background-color: var(--soft-blue);
+    }
+
+    .detail-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .detail-text {
+      font-size: 0.98rem;
+      color: var(--charcoal);
+      text-align: justify;
+    }
+
+    /* =========================================
+       RESPONSIVE CHO ĐIỆN THOẠI / TABLET
+       ========================================= */
+    @media (max-width: 768px) {
+      .intro-section {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .items-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      /* Căn giữa thẻ thứ 5 trên màn hình nhỏ */
+      .items-grid .memory-tab:last-child {
+        grid-column: span 2;
+        max-width: 60%;
+        justify-self: center;
+        width: 100%;
+      }
+
+      .detail-box {
+        padding: 22px 20px;
+        border-radius: 28px;
+      }
+
+      .detail-body {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="memory-wrapper">
+
+    <!-- =====================================
+         PHẦN 1: MASCOT & ĐOẠN DẪN
+         ===================================== -->
+    <div class="intro-section">
+      <div class="mascot-box">
+        <!-- ★ THAY MASCOT CỦA BẠN TẠI ĐÂY: đổi giá trị trong src="..." thành link ảnh PNG/SVG của bạn -->
+        <img id="mascot-img"
