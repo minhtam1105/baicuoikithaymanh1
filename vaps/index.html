@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F8F4EC">
+<title>Khám phá VAPs</title>
+<link rel="stylesheet" href="./styles.css">
+<script defer src="./data.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<main class="vaps" aria-labelledby="vaps-title">
+  <header class="section-head">
+    <div class="heading-copy">
+      <p class="eyebrow"><span></span> Không gian hướng nghiệp</p>
+      <h1 id="vaps-title">Một ngôi nhà,<br><em>nhiều cơ hội.</em></h1>
+      <p class="intro">Khám phá sáu tầng của VAPs và những không gian mở ra cơ hội học tập, làm việc, sinh hoạt cho người tự kỷ.</p>
+    </div>
+    <div class="mascot-note">
+      <div class="mascot-crop" aria-hidden="true"><img src="./assets/mascot.webp" alt=""></div>
+      <p>Cùng bé Sao<br><strong>khám phá VAPs nhé!</strong></p>
+    </div>
+  </header>
+
+  <section id="overview" class="overview" aria-label="Tòa nhà sáu tầng">
+    <div class="building-panel">
+      <div class="panel-heading">
+        <span class="building-status"><span class="dot"></span><span id="building-status">Toàn cảnh VAPs</span></span>
+        <button id="split-toggle" class="icon-button" type="button" aria-pressed="false">
+          <span class="split-icon" aria-hidden="true">↕</span><span id="split-label">Tách các tầng</span>
+        </button>
+      </div>
+      <div class="building-frame" id="building-frame">
+        <div class="building" id="building" aria-label="Chọn tầng trực tiếp trên mô hình"></div>
+      </div>
+      <p class="hint" id="building-hint">Chạm vào một tầng hoặc chọn trong danh sách để đi vào bên trong.</p>
+    </div>
+    <aside class="navigator">
+      <div class="navigator-head">
+        <h2>Khám phá từng tầng</h2>
+        <p id="visit-count" aria-live="polite">0/6 tầng đã khám phá</p>
+        <div class="progress" id="progress" role="progressbar" aria-label="Số tầng đã khám phá" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><span></span></div>
+      </div>
+      <div class="floor-nav" id="floor-nav"></div>
+      <div class="completion" id="completion" hidden>
+        <strong>Một nơi, nhiều cách phát huy khả năng.</strong>
+        <p>Mỗi người có sở thích và thế mạnh riêng. Cơ hội phù hợp giúp họ tham gia vào đời sống cộng đồng.</p>
+      </div>
+    </aside>
+  </section>
+
+  <section id="detail" class="detail" aria-labelledby="detail-title" hidden>
+    <div class="detail-top">
+      <button type="button" class="back-button" id="go-back"><span aria-hidden="true">←</span> Về tòa nhà</button>
+      <div class="floor-tabs" id="floor-tabs" aria-label="Chuyển tầng"></div>
+    </div>
+    <div class="detail-heading">
+      <div><p class="eyebrow" id="detail-kicker"></p><h2 id="detail-title" tabindex="-1"></h2></div>
+      <span class="detail-counter" id="detail-counter"></span>
+    </div>
+    <div class="detail-grid">
+      <div class="room-panel">
+        <div class="room-image-wrap" id="room-image-wrap">
+          <img id="room-image" alt="">
+          <div class="hotspots" id="hotspots"></div>
+        </div>
+        <p class="hint">Chạm vào các điểm sáng để khám phá từng khu vực.</p>
+      </div>
+      <aside class="room-info">
+        <p id="room-intro" class="room-intro"></p>
+        <div id="point-list" class="point-list"></div>
+        <div id="point-content" class="point-content" aria-live="polite"></div>
+      </aside>
+    </div>
+    <nav class="detail-bottom" aria-label="Điều hướng tầng">
+      <button class="secondary" id="prev-floor" type="button">← Tầng dưới</button>
+      <button class="primary" id="next-floor" type="button">Tầng tiếp theo →</button>
+    </nav>
+  </section>
+  <footer class="footnote">Minh họa tái hiện bằng AI dựa trên ghi nhận của nhóm; không phải bản vẽ kiến trúc chính thức.</footer>
+  <noscript>Hãy bật JavaScript để khám phá mô hình tương tác.</noscript>
+</main>
+</body>
+</html>
