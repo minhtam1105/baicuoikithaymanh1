@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bản đồ chính sách hỗ trợ người tự kỷ trên thế giới</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFF8F1;
+      --surface: #FFFFFF;
+      --surface-soft: #FFF2E6;
+      --text: #17344F;
+      --text-muted: #5C524A;
+      --ocean: #2F8FD0;
+      --land: #B7D77A;
+      --pin: #F28C38;
+      --pin-hover: #DF741E;
+      --border: #F0E0D0;
+      --notice-bg: #FFF6EB;
+      --notice-border: #F28C38;
+      --font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.6;
+      background-color: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .header {
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1.5px solid var(--border);
+      background: var(--surface);
+      z-index: 20;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.25rem, 2vw, 1.55rem);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: var(--font);
+      font-size: 0.94rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-soft);
+      border-color: var(--ocean);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--pin);
+      outline-offset: 2px;
+    }
+
+    .btn-accent {
+      background: var(--pin);
+      border-color: var(--pin);
+      color: #FFFFFF;
+    }
+
+    .btn-accent:hover {
+      background: var(--pin-hover);
+      border-color: var(--pin-hover);
+    }
+
+    .btn[aria-pressed="true"] {
+      background: var(--surface-soft);
+      border-color: var(--ocean);
+      color: var(--ocean);
+    }
+
+    /* Main Layout */
+    .main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 248px 1fr;
+      gap: 16px;
+      padding: 16px 24px 20px;
+      position: relative;
+      min-height: 0;
+    }
+
+    /* Sidebar Country List */
+    .sidebar {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      align-self: start;
+      max-height: calc(100vh - 120px);
+      overflow-y: auto;
+      z-index: 15;
+    }
+
+    .sidebar-title {
+      margin: 0 0 10px;
+      padding: 0 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .country-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .country-btn {
+      width: 100%;
+      text-align: left;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 0.96rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .country-btn:hover {
+      background: var(--surface-soft);
+      border-color: var(--border);
+    }
+
+    .country-btn.active {
+      background: var(--notice-bg);
+      border-color: var(--pin);
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .country-btn:focus-visible {
+      outline: 3px solid var(--pin);
+      outline-offset: 2px;
+    }
+
+    .country-btn .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--pin);
+      flex-shrink: 0;
+    }
+
+    /* Globe Stage */
+    .stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 500px;
+      border-radius: 22px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    #globe-svg {
+      width: 100%;
+      height: 100%;
+      max-height: calc(100vh - 125px);
+      display: block;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+
+    #globe-svg:active {
+      cursor: grabbing;
+    }
+
+    .pin-group {
+      cursor: pointer;
+      outline: none;
+    }
+
+    .pin-group:focus,
+    .pin-group:focus-visible {
+      outline: none;
+    }
+
+    .pin-focus-ring {
+      fill: none;
+      stroke: #F28C38;
+      stroke-width: 2.5;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .pin-group:focus-visible .pin-focus-ring {
+      opacity: 1;
+    }
+
+    .pin-label-bg {
+      fill: #FFFFFF;
+      stroke: #F0E0D0;
+      stroke-width: 1.4;
+    }
+
+    .pin-group.active .pin-label-bg {
+      fill: #F28C38;
+      stroke: #F28C38;
+      stroke-width: 2;
+    }
+
+    .pin-label-text {
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 600;
+      fill: #17344F;
+    }
+
+    .pin-group.active .pin-label-text {
+      fill: #17344F;
+      font-weight: 700;
+    }
+
+    /* Hiệu ứng tô sáng và "thở" nhẹ cho lãnh thổ đang chọn */
+    @keyframes territoryBreathe {
+      0%, 100% {
+        filter: drop-shadow(0 0 6px rgba(255, 209, 102, 0.7)) drop-shadow(0 0 12px rgba(242, 140, 56, 0.45));
+      }
+      50% {
+        filter: drop-shadow(0 0 12px rgba(255, 209, 102, 0.95)) drop-shadow(0 0 22px rgba(242, 140, 56, 0.75));
+      }
+    }
+
+    .active-territory {
+      fill: #F28C38;
+      stroke: #FFD166;
+      stroke-width: 2.5px;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      pointer-events: none;
+      animation: territoryBreathe 3s ease-in-out infinite;
+    }
+
+    .singapore-ring {
+      fill: rgba(242, 140, 56, 0.28);
+      stroke: #FFD166;
+      stroke-width: 2.5px;
+      pointer-events: none;
+      animation: territoryBreathe 3s ease-in-out infinite;
+    }
+
+    .stage-hint {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1), max-width 0.45s ease;
+    }
+
+    .pin-group:focus-visible {
+      outline: none;
+    }
+
+    .pin-label-bg {
+      fill: #FFFFFF;
+      stroke: #CBE0EE;
+      stroke-width: 1.4;
+    }
+
+    .pin-group.active .pin-label-bg {
+      fill: #FFF6EB;
+      stroke: #F28C38;
+      stroke-width: 2;
+    }
+
+    .pin-label-text {
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 600;
+      fill: #17344F;
+    }
+
+    .stage-hint {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    /* Fallback khi không tải được dữ liệu bản đồ */
+    .globe-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+    }
+
+    .globe-fallback.visible {
+      display: flex;
+    }
+
+    .fallback-box {
+      max-width: 440px;
+      background: var(--surface);
+      padding: 24px;
+      border-radius: 18px;
+      border: 1.5px solid var(--border);
+    }
+
+    .fallback-box h2 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+
+    .fallback-box p {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--text-muted);
+    }
+
+    /* Info Card (Right panel on Desktop, Bottom sheet on Mobile) */
+    .card-panel {
+      position: fixed;
+      top: 90px;
+      right: 24px;
+      bottom: 20px;
+      width: min(460px, calc(100vw - 48px));
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      z-index: 40;
+      transform: translateX(calc(100% + 36px));
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.28s ease, opacity 0.22s ease;
+    }
+
+    .card-panel.open {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .card-header {
+      padding: 18px 22px 14px;
+      border-bottom: 1.5px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ocean);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 2px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .close-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .close-btn:hover {
+      border-color: var(--pin);
+      background: var(--notice-bg);
+    }
+
+    .close-btn:focus-visible {
+      outline: 3px solid var(--pin);
+      outline-offset: 2px;
+    }
+
+    .card-body {
+      padding: 18px 22px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .highlight-line {
+      margin: 0 0 12px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ocean);
+      line-height: 1.4;
+    }
+
+    .meta-box {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 0.98rem;
+    }
+
+    .meta-box strong {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .summary-text {
+      margin: 0 0 14px;
+      font-size: 1rem;
+      line-height: 1.62;
+      color: var(--text);
+    }
+
+    .notice-box {
+      background: var(--notice-bg);
+      border: 1.5px solid var(--notice-border);
+      border-left-width: 5px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .notice-box strong {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #B45309;
+      margin-bottom: 3px;
+    }
+
+    .details-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+    }
+
+    .details-content {
+      display: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1.5px solid var(--border);
+    }
+
+    .details-content.expanded {
+      display: block;
+    }
+
+    .detail-block {
+      margin-bottom: 16px;
+    }
+
+    .detail-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .detail-block h3 {
+      margin: 0 0 6px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ocean);
+    }
+
+    .detail-block p {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.62;
+      color: var(--text);
+    }
+
+    .source-list {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .source-list li {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+    }
+
+    .source-list a {
+      color: var(--ocean);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .card-footer {
+      padding: 12px 22px;
+      border-top: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border-radius: 0 0 20px 20px;
+    }
+
+    .card-counter {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Giảm chuyển động khi người dùng bật cài đặt hệ thống */
+    @media (prefers-reduced-motion: reduce) {
+      .card-panel, .btn, .country-btn {
+        transition: none !important;
+      }
+      .active-territory, .singapore-ring {
+        animation: none !important;
+        filter: drop-shadow(0 0 6px rgba(255, 209, 102, 0.65));
+      }
+    }
+
+    /* Điện thoại */
+    @media (max-width: 900px) {
+      .header {
+        padding: 12px 16px;
+      }
+
+      .main {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr auto;
+        padding: 10px 12px 12px;
+        gap: 10px;
+      }
+
+      .stage {
+        order: 1;
+        min-height: 340px;
+      }
+
+      .sidebar {
+        order: 2;
+        max-height: none;
+        padding: 10px 12px;
+        border-radius: 16px;
+      }
+
+      .sidebar-title {
+        margin-bottom: 6px;
+      }
+
+      .country-list {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 2px;
+        gap: 8px;
+      }
+
+      .country-btn {
+        width: auto;
+        white-space: nowrap;
+        border: 1.5px solid var(--border);
+        background: var(--surface-soft);
+        padding: 7px 12px;
+      }
+
+      .stage-hint {
+        display: none;
+      }
+
+      .card-panel {
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        max-height: 84vh;
+        border-radius: 22px 22px 0 0;
+        border-bottom: none;
+        transform: translateY(105%);
+      }
+
+      .card-panel.open {
+        transform: translateY(0);
+      }
+
+      .card-footer {
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <h1>Bản đồ chính sách hỗ trợ người tự kỷ trên thế giới</h1>
+        <p>Chọn một ghim cam trên quả cầu hoặc quốc gia trong danh sách để xem tóm tắt và chi tiết.</p>
+      </div>
+      <div class="header-actions">
+        <button id="toggle-rotate" class="btn" type="button" aria-pressed="true">Tắt tự xoay</button>
+        <button id="reset-view" class="btn" type="button">Xem toàn cầu</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <aside class="sidebar" aria-label="Danh sách 11 quốc gia">
+        <h2 class="sidebar-title">11 quốc gia</h2>
+        <ul id="country-list" class="country-list"></ul>
+      </aside>
+
+      <section class="stage" aria-label="Quả địa cầu minh họa phẳng">
+        <svg id="globe-svg" role="img" aria-label="Quả địa cầu phẳng với 11 ghim chính sách hỗ trợ người tự kỷ"></svg>
+        <div id="globe-fallback" class="globe-fallback" role="status">
+          <div class="fallback-box">
+            <h2>Không tải được bản đồ phẳng</h2>
+            <p>Trình duyệt hiện không thể tải dữ liệu bản đồ từ CDN. Bạn vẫn có thể chọn đầy đủ 11 quốc gia trong danh sách để đọc thông tin chính sách.</p>
+          </div>
+        </div>
+        <div class="stage-hint">Kéo để xoay · Cuộn để phóng to/thu nhỏ · Bấm ghim cam để mở thẻ</div>
+      </section>
+    </main>
+
+    <!-- Thẻ thông tin -->
+    <aside id="info-card" class="card-panel" role="dialog" aria-modal="false" aria-labelledby="card-title" aria-hidden="true">
+      <div class="card-header">
+        <div>
+          <div class="card-kicker">Chính sách hỗ trợ</div>
+          <h2 id="card-title" class="card-title"></h2>
+        </div>
+        <button id="close-card" class="close-btn" type="button" aria-label="Đóng thẻ thông tin">×</button>
+      </div>
+
+      <div class="card-body">
+        <p id="card-highlight" class="highlight-line"></p>
+
+        <div class="meta-box">
+          <strong>Tên chính sách</strong>
+          <span id="card-policy"></span>
+        </div>
+
+        <p id="card-summary" class="summary-text"></p>
+
+        <div class="notice-box" role="note">
+          <strong>Lưu ý quan trọng</strong>
+          <span id="card-notice"></span>
+        </div>
+
+        <button id="toggle-details" class="btn btn-accent details-toggle" type="button" aria-expanded="false" aria-controls="card-details">
+          <span id="details-toggle-text">Xem chi tiết</span>
+          <span id="details-arrow" aria-hidden="true">▾</span>
+        </button>
+
+        <div id="card-details" class="details-content">
+          <div class="detail-block">
+            <h3>Cơ chế hỗ trợ</h3>
+            <p id="card-mechanism"></p>
+          </div>
+
+          <div class="detail-block">
+            <h3>Đối tượng và điều kiện</h3>
+            <p id="card-eligibility"></p>
+          </div>
+
+          <div class="detail-block">
+            <h3>Bài học tham khảo</h3>
+            <p id="card-lesson"></p>
+          </div>
+
+          <div class="detail-block">
+            <h3>Nguồn chính thức</h3>
+            <ul id="card-sources" class="source-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <button id="prev-country" class="btn" type="button">← Nước trước</button>
+        <span id="card-counter" class="card-counter">1 / 11</span>
+        <button id="next-country" class="btn" type="button">Nước sau →</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- D3.js v7.9.0 và TopoJSON v3.1.0 (dự phòng) qua CDN jsDelivr -->
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script>
+    const COUNTRIES = [
+      {
+        id: "england",
+        name: "Anh (England)",
+        lat: 52.5,
+        lng: -1.5,
+        labelOffset: { x: -16, y: -22 },
+        labelAnchor: "end",
+        highlight: "Hỗ trợ liên tục từ tuổi thơ đến tuổi trưởng thành",
+        policy: "Autism Act 2009; Chiến lược quốc gia về tự kỷ 2021–2026; Access to Work.",
+        summary: "Autism Act 2009 yêu cầu Chính phủ xây dựng chiến lược đáp ứng nhu cầu của người tự kỷ trưởng thành tại England, còn Chiến lược 2021–2026 mở rộng trọng tâm đến trẻ em và thanh thiếu niên. Access to Work hỗ trợ người đủ điều kiện đang hoặc sắp làm việc có trả lương, không phải khoản trợ cấp cố định cho mọi người tự kỷ.",
+        notice: "Đây không phải khoản trợ cấp cố định cho mọi người tự kỷ. Chiến lược 2021–2026 là mốc chính sách có thời hạn, không đồng nghĩa đã đạt toàn bộ mục tiêu.",
+        mechanism: "Autism Act 2009 yêu cầu Chính phủ xây dựng chiến lược đáp ứng nhu cầu của người tự kỷ trưởng thành tại England. Chiến lược 2021–2026 mở rộng trọng tâm đến trẻ em và thanh thiếu niên, gồm nâng cao nhận thức, cải thiện giáo dục và chuyển tiếp sang tuổi trưởng thành, việc làm, chẩn đoán và hỗ trợ sau chẩn đoán, giảm bất bình đẳng y tế và hỗ trợ cộng đồng, tiếp cận công lý. Chương trình Access to Work có thể chi trả cho người hướng dẫn tại nơi làm việc, thiết bị hỗ trợ, chi phí đi lại phát sinh và hỗ trợ giao tiếp tại phỏng vấn.",
+        eligibility: "Chương trình Access to Work áp dụng tại England, Scotland và Wales, hỗ trợ người đủ điều kiện từ 16 tuổi đang hoặc sắp làm việc có trả lương. Đây không phải khoản trợ cấp cố định cho mọi người tự kỷ. Chiến lược 2021–2026 là mốc chính sách có thời hạn, không đồng nghĩa đã đạt toàn bộ mục tiêu.",
+        lesson: "Duy trì hỗ trợ khi chuyển từ nhà trường sang việc làm; tài trợ theo rào cản thực tế tại nơi làm việc.",
+        sources: [
+          { label: "Autism Act 2009", url: "" },
+          { label: "Chiến lược 2021–2026", url: "" },
+          { label: "Access to Work (GOV.UK)", url: "" },
+          { label: "Điều kiện Access to Work", url: "" }
+        ]
+      },
+      {
+        id: "australia",
+        name: "Australia",
+        lat: -25.3,
+        lng: 133.8,
+        labelOffset: { x: 0, y: 20 },
+        labelAnchor: "middle",
+        highlight: "Ngân sách hỗ trợ theo nhu cầu cá nhân",
+        policy: "National Autism Strategy 2025–2031; National Disability Insurance Scheme (NDIS).",
+        summary: "Chiến lược quốc gia về tự kỷ tập trung vào bốn lĩnh vực: hòa nhập xã hội, hòa nhập kinh tế, chẩn đoán và dịch vụ hỗ trợ, sức khỏe thể chất và tinh thần. NDIS là chương trình tài trợ chung cấp ngân sách cá nhân hóa cho người khuyết tật đáp ứng điều kiện, không tự động áp dụng cho mọi người được chẩn đoán tự kỷ.",
+        notice: "Không phải mọi người được chẩn đoán tự kỷ đều tự động được cấp ngân sách NDIS; mức hỗ trợ phụ thuộc nhu cầu và quyết định của cơ quan quản lý.",
+        mechanism: "Chiến lược quốc gia về tự kỷ tập trung vào bốn lĩnh vực: hòa nhập xã hội, hòa nhập kinh tế, chẩn đoán và dịch vụ hỗ trợ, sức khỏe thể chất và tinh thần. NDIS là chương trình tài trợ chung cho người khuyết tật đủ điều kiện; người tham gia có kế hoạch cá nhân hóa và ngân sách để mua các dịch vụ được phê duyệt, chẳng hạn hỗ trợ chăm sóc cá nhân, kỹ năng sinh hoạt, công nghệ hỗ trợ, tham gia cộng đồng hoặc hỗ trợ hướng tới việc làm.",
+        eligibility: "Người đăng ký NDIS phải đáp ứng các yêu cầu về tuổi (dưới 65 tuổi khi nộp hồ sơ), cư trú và mức độ ảnh hưởng chức năng hoặc tiêu chí can thiệp sớm. Không phải mọi người được chẩn đoán tự kỷ đều tự động được cấp ngân sách NDIS; mức hỗ trợ phụ thuộc nhu cầu và quyết định của cơ quan quản lý.",
+        lesson: "Tổ chức hỗ trợ theo nhu cầu chức năng và mục tiêu cá nhân, thay vì chỉ căn cứ tên chẩn đoán.",
+        sources: [
+          { label: "Chiến lược quốc gia về tự kỷ", url: "" },
+          { label: "Điều kiện khuyết tật NDIS", url: "" },
+          { label: "Điều kiện tuổi NDIS", url: "" },
+          { label: "Ngân sách NDIS", url: "" }
+        ]
+      },
+      {
+        id: "usa",
+        name: "Mỹ",
+        lat: 39.8,
+        lng: -98.6,
+        labelOffset: { x: 0, y: 20 },
+        labelAnchor: "middle",
+        highlight: "Kế hoạch chuyển tiếp sang tuổi trưởng thành từ 16 tuổi",
+        policy: "Individuals with Disabilities Education Act (IDEA); Americans with Disabilities Act (ADA).",
+        summary: "IDEA quy định giáo dục công miễn phí, phù hợp (FAPE) qua kế hoạch giáo dục cá nhân (IEP) cho trẻ tự kỷ đủ điều kiện, với mục tiêu chuyển tiếp muộn nhất lúc đủ 16 tuổi. ADA bảo vệ ứng viên và người lao động khuyết tật đủ điều kiện khỏi phân biệt đối xử trong việc làm.",
+        notice: "Quyền lợi theo hai đạo luật IDEA và ADA phụ thuộc các điều kiện cụ thể, có một số ngoại lệ theo luật và quy định từng bang.",
+        mechanism: "Trẻ đủ điều kiện được cung cấp giáo dục công miễn phí, phù hợp (FAPE), thông qua kế hoạch giáo dục cá nhân (IEP), về nguyên tắc từ 3 đến 21 tuổi với một số ngoại lệ theo luật và quy định từng bang. Muộn nhất khi IEP có hiệu lực lúc học sinh đủ 16 tuổi, kế hoạch phải có mục tiêu sau phổ thông và dịch vụ chuyển tiếp, bao gồm học tiếp, đào tạo nghề, việc làm và kỹ năng sống độc lập khi thích hợp; cập nhật hằng năm. ADA bảo vệ ứng viên và người lao động khuyết tật đủ điều kiện khỏi phân biệt đối xử trong tuyển dụng, trả lương, đào tạo và các mặt của việc làm.",
+        eligibility: "IDEA xác định tự kỷ là một nhóm khuyết tật có thể đủ điều kiện hưởng giáo dục đặc biệt khi ảnh hưởng đến kết quả học tập và người học cần dịch vụ giáo dục đặc biệt. Quyền lợi theo hai đạo luật phụ thuộc các điều kiện cụ thể.",
+        lesson: "Chuẩn bị cho tuổi trưởng thành ngay trong kế hoạch giáo dục, đồng thời bảo vệ quyền lao động.",
+        sources: [
+          { label: "IDEA: tự kỷ", url: "" },
+          { label: "IDEA: giáo dục miễn phí 3–21 tuổi", url: "" },
+          { label: "IDEA: chuyển tiếp ở tuổi 16", url: "" },
+          { label: "ADA: chống phân biệt đối xử", url: "" }
+        ]
+      },
+      {
+        id: "japan",
+        name: "Nhật Bản",
+        lat: 36.2,
+        lng: 138.3,
+        labelOffset: { x: 14, y: 12 },
+        labelAnchor: "start",
+        highlight: "2,7% tỷ lệ tuyển dụng người khuyết tật bắt buộc",
+        policy: "Luật Thúc đẩy việc làm cho người khuyết tật (1960, đã được sửa đổi); cơ chế tỷ lệ tuyển dụng và khoản đóng góp.",
+        summary: "Từ 01/07/2026, tỷ lệ tuyển dụng người khuyết tật bắt buộc tại doanh nghiệp tư nhân tăng từ 2,5% lên 2,7% và khu vực công áp dụng mức 3,0%. Người tự kỷ có thể được tính vào chỉ tiêu nếu có giấy chứng nhận phù hợp quy định; đây là chính sách chung cho người khuyết tật.",
+        notice: "Đây là chính sách chung cho người khuyết tật, không phải chỉ tiêu riêng cho người tự kỷ. Người tự kỷ không tự động được tính vào chỉ tiêu chỉ dựa vào chẩn đoán.",
+        mechanism: "Từ 01/07/2026, tỷ lệ tuyển dụng người khuyết tật bắt buộc tại doanh nghiệp tư nhân tăng từ 2,5% lên 2,7%; doanh nghiệp có quy mô từ 37,5 lao động theo cách tính của luật phải tuyển ít nhất một lao động khuyết tật. Cơ quan nhà nước và chính quyền địa phương áp dụng mức 3,0%. Doanh nghiệp có trên 100 lao động thường xuyên không đạt chỉ tiêu phải đóng 50.000 yên/tháng cho mỗi vị trí thiếu; nguồn thu hỗ trợ các cơ chế điều chỉnh, khuyến khích và cải thiện môi trường làm việc.",
+        eligibility: "Người tự kỷ có thể được tính vào chỉ tiêu khi có giấy chứng nhận khuyết tật thuộc diện được tính theo quy định, không tự động chỉ dựa vào chẩn đoán. Đây là chính sách chung cho người khuyết tật, không phải chỉ tiêu riêng cho người tự kỷ.",
+        lesson: "Kết hợp trách nhiệm tuyển dụng của doanh nghiệp với cơ chế tài chính hỗ trợ hòa nhập lao động.",
+        sources: [
+          { label: "Bộ Y tế, Lao động và Phúc lợi Nhật Bản: tỷ lệ 2,7%", url: "" },
+          { label: "Bảng tỷ lệ theo thời điểm (Cục Lao động Aichi)", url: "" },
+          { label: "JEED: khoản đóng góp 50.000 yên", url: "" },
+          { label: "Hướng dẫn điều kiện tính chỉ tiêu", url: "" }
+        ]
+      },
+      {
+        id: "south-korea",
+        name: "Hàn Quốc",
+        lat: 36.5,
+        lng: 127.9,
+        labelOffset: { x: -16, y: -16 },
+        labelAnchor: "end",
+        highlight: "Dịch vụ hỗ trợ 24 giờ cho người có nhu cầu hỗ trợ rất cao",
+        policy: "Luật Bảo đảm quyền và hỗ trợ người khuyết tật phát triển; dịch vụ chăm sóc tích hợp dành cho người khuyết tật phát triển có nhu cầu hỗ trợ rất cao.",
+        summary: "Luật của Hàn Quốc trực tiếp liệt kê người khuyết tật do tự kỷ trong nhóm người khuyết tật phát triển. Bộ Y tế và Phúc lợi triển khai dịch vụ chăm sóc tích hợp gồm ba hình thức, trong đó có hỗ trợ cá nhân 1:1 suốt 24 giờ cho người đáp ứng tiêu chí tuyển chọn.",
+        notice: "Việc tiếp nhận tùy đánh giá cá nhân, không phải mọi người tự kỷ đều được hưởng dịch vụ 24 giờ.",
+        mechanism: "Luật quy định trách nhiệm của Nhà nước và địa phương về phát hiện sớm, hỗ trợ phù hợp từng giai đoạn cuộc đời, bảo vệ quyền và giảm áp lực chăm sóc cho gia đình. Bộ Y tế và Phúc lợi triển khai dịch vụ chăm sóc tích hợp gồm ba hình thức: hỗ trợ cá nhân 1:1 suốt 24 giờ (kết hợp hoạt động ban ngày và hỗ trợ nơi ở, chăm sóc ban đêm), hỗ trợ 1:1 ban ngày và hỗ trợ ban ngày theo nhóm nhỏ.",
+        eligibility: "Luật trực tiếp liệt kê người khuyết tật do tự kỷ trong nhóm người khuyết tật phát triển. Dịch vụ chăm sóc tích hợp dành cho người đã đăng ký khuyết tật trí tuệ hoặc do tự kỷ từ đủ 18 đến dưới 65 tuổi, có nhu cầu hỗ trợ rất cao và đáp ứng tiêu chí tuyển chọn. Việc tiếp nhận tùy đánh giá cá nhân, không phải mọi người tự kỷ đều được hưởng dịch vụ 24 giờ.",
+        lesson: "Phát triển dịch vụ dành cho người trưởng thành cần hỗ trợ cao và hỗ trợ người chăm sóc.",
+        sources: [
+          { label: "Luật về người khuyết tật phát triển (Điều 2, 4)", url: "" },
+          { label: "Trách nhiệm Nhà nước (Điều 4)", url: "" },
+          { label: "Bộ Y tế và Phúc lợi: dịch vụ chăm sóc tích hợp", url: "" }
+        ]
+      },
+      {
+        id: "singapore",
+        name: "Singapore",
+        lat: 1.35,
+        lng: 103.8,
+        labelOffset: { x: 14, y: 12 },
+        labelAnchor: "start",
+        highlight: "Hỗ trợ doanh nghiệp tới 400 SGD/tháng cho mỗi lao động đủ điều kiện",
+        policy: "Enabling Masterplan 2030; Early Intervention Programme for Infants & Children (EIPIC); Enabling Employment Credit (EEC).",
+        summary: "EMP2030 định hướng xây dựng xã hội hòa nhập và EIPIC hỗ trợ can thiệp sớm cho trẻ được đánh giá có nguy cơ khuyết tật phát triển. Với EEC trong năm 2026, doanh nghiệp tuyển lao động khuyết tật đủ điều kiện được hỗ trợ tối đa 400 SGD/người/tháng; đây là hỗ trợ trả cho doanh nghiệp, không phải trợ cấp trực tiếp cho mọi người tự kỷ.",
+        notice: "Đây là hỗ trợ trả cho doanh nghiệp, không phải tiền trợ cấp trực tiếp cho mọi người tự kỷ.",
+        mechanism: "Kế hoạch EMP2030 định hướng xây dựng xã hội hòa nhập; tự kỷ nằm trong phạm vi khuyết tật phát triển của các chính sách xã hội. EIPIC hỗ trợ can thiệp sớm cho trẻ tại các cơ sở được tài trợ công. Với EEC, trong năm 2026, doanh nghiệp tuyển lao động đủ điều kiện có thể được hỗ trợ tối đa 20% thu nhập tháng, giới hạn 400 SGD/người/tháng. Nếu tuyển người đủ điều kiện đã không làm việc ít nhất 6 tháng, có thể nhận hỗ trợ bổ sung tối đa 20%, giới hạn 400 SGD/tháng trong 9 tháng đầu (đối với tuyển dụng từ tháng 4/2023 đến hết năm 2026). Từ 2027–2028, theo thông báo của IRAS, ngưỡng lương tăng lên dưới 5.000 SGD; hỗ trợ bổ sung tăng tối đa 30%, giới hạn 600 SGD/tháng trong 12 tháng đầu.",
+        eligibility: "EIPIC áp dụng cho trẻ được đánh giá có nguy cơ khuyết tật phát triển hoặc các dạng khuyết tật khác. Với EEC trong năm 2026, lao động phải là công dân hoặc thường trú nhân Singapore có khuyết tật, từ 13 tuổi trở lên, lương tháng dưới 4.000 SGD và đáp ứng điều kiện đóng CPF (ngưỡng lương tăng lên dưới 5.000 SGD từ 2027–2028 theo IRAS). Đây là hỗ trợ trả cho doanh nghiệp, không phải tiền trợ cấp trực tiếp cho mọi người tự kỷ.",
+        lesson: "Khuyến khích tuyển dụng bằng cách chia sẻ chi phí tiền lương và hỗ trợ doanh nghiệp duy trì việc làm.",
+        sources: [
+          { label: "MSF: EMP2030", url: "" },
+          { label: "MSF: phạm vi khuyết tật", url: "" },
+          { label: "EIPIC", url: "" },
+          { label: "IRAS: EEC và các mức hỗ trợ", url: "" }
+        ]
+      },
+      {
+        id: "canada",
+        name: "Canada",
+        lat: 56.1,
+        lng: -106.3,
+        labelOffset: { x: 0, y: -22 },
+        labelAnchor: "middle",
+        highlight: "Chiến lược liên bang và tài trợ dịch vụ theo nhu cầu tại Ontario",
+        policy: "Federal Framework on Autism Spectrum Disorder Act (2023); Canada's Autism Strategy (2024); Ontario Autism Program (OAP).",
+        summary: "Chiến lược tự kỷ liên bang có năm ưu tiên, còn các tỉnh và vùng lãnh thổ chịu trách nhiệm chính về phần lớn dịch vụ y tế, giáo dục và xã hội. Tại tỉnh Ontario, trẻ và thanh thiếu niên đủ điều kiện có thể đăng ký OAP, nhưng quy định này không áp dụng đồng nhất trên toàn Canada.",
+        notice: "Quy định của Ontario không áp dụng đồng nhất trên toàn Canada; việc đăng ký cũng không bảo đảm được nhận ngay mọi dịch vụ.",
+        mechanism: "Chiến lược tự kỷ liên bang có năm ưu tiên: cải thiện phát hiện, chẩn đoán và dịch vụ; thúc đẩy hòa nhập kinh tế; nâng cao dữ liệu, giám sát và nghiên cứu; nâng cao nhận thức, chấp nhận sự khác biệt; cung cấp công cụ và thông tin dựa trên bằng chứng. Các tỉnh, vùng lãnh thổ chịu trách nhiệm chính đối với phần lớn dịch vụ y tế, giáo dục và xã hội. Tại Ontario, khi được mời vào nhóm dịch vụ lâm sàng cốt lõi của OAP, gia đình được điều phối viên đánh giá nhu cầu và xác định ngân sách phù hợp để mua dịch vụ đủ điều kiện như hỗ trợ ngôn ngữ, hoạt động trị liệu, hành vi và sức khỏe tinh thần.",
+        eligibility: "Tại tỉnh Ontario, trẻ và thanh thiếu niên dưới 18 tuổi cư trú tại Ontario, có chẩn đoán tự kỷ từ chuyên gia đủ thẩm quyền, có thể đăng ký OAP. Quy định của Ontario không áp dụng đồng nhất trên toàn Canada; việc đăng ký cũng không bảo đảm được nhận ngay mọi dịch vụ.",
+        lesson: "Xây dựng khung chiến lược chung nhưng tổ chức dịch vụ theo địa phương và nhu cầu cá nhân.",
+        sources: [
+          { label: "Khung tự kỷ Canada", url: "" },
+          { label: "Chiến lược tự kỷ Canada", url: "" },
+          { label: "Ontario Autism Program", url: "" },
+          { label: "Dịch vụ lâm sàng cốt lõi Ontario", url: "" }
+        ]
+      },
+      {
+        id: "france",
+        name: "Pháp",
+        lat: 46.6,
+        lng: 2.2,
+        labelOffset: { x: 16, y: 18 },
+        labelAnchor: "start",
+        highlight: "81 biện pháp hỗ trợ các rối loạn phát triển thần kinh",
+        policy: "Chiến lược quốc gia về rối loạn phát triển thần kinh 2023–2027 (TND), bao gồm tự kỷ, ADHD và các nhóm khác.",
+        summary: "Chiến lược có 6 cam kết với 81 biện pháp, đồng thời phát triển các nền tảng điều phối và định hướng (PCO) để kết nối trẻ có dấu hiệu khác biệt phát triển với đánh giá và can thiệp sớm. Bảo hiểm y tế thanh toán các đánh giá và can thiệp đủ điều kiện trong cơ chế PCO.",
+        notice: "Các mục tiêu mở rộng là kế hoạch chính sách, không phải kết quả đã hoàn thành.",
+        mechanism: "Chiến lược có 6 cam kết với 81 biện pháp, tập trung vào nghiên cứu, dịch vụ hỗ trợ suốt đời, phát hiện và can thiệp sớm, giáo dục hòa nhập, hỗ trợ người trưởng thành và gia đình. Pháp phát triển các nền tảng điều phối và định hướng (PCO) để kết nối trẻ có dấu hiệu khác biệt phát triển với đánh giá và can thiệp sớm. Trong cơ chế PCO, bảo hiểm y tế thanh toán các đánh giá và can thiệp đủ điều kiện của một số chuyên viên như nhà hoạt động trị liệu, chuyên viên tâm vận động và nhà tâm lý. Chiến lược cũng đặt mục tiêu mở thêm các đơn vị giáo dục chuyên biệt trong trường mầm non, tiểu học và mô hình hỗ trợ tự điều chỉnh (UEMA, UEEA, DAR), đào tạo giáo viên và cha mẹ, cải thiện chuyển tiếp lên trung học và đại học.",
+        eligibility: "Áp dụng cho nhóm rối loạn phát triển thần kinh (TND), bao gồm tự kỷ, ADHD và các nhóm khác; trẻ có dấu hiệu khác biệt phát triển được kết nối qua nền tảng PCO để hưởng đánh giá và can thiệp đủ điều kiện do bảo hiểm y tế thanh toán. Các mục tiêu mở rộng là kế hoạch chính sách, không phải kết quả đã hoàn thành.",
+        lesson: "Kết nối phát hiện sớm, tài chính y tế và giáo dục, giảm việc gia đình phải tự tìm kiếm từng dịch vụ rời rạc.",
+        sources: [
+          { label: "Chính phủ Pháp: danh sách 81 biện pháp", url: "" },
+          { label: "Chiến lược TND 2023–2027", url: "" },
+          { label: "Bảo hiểm y tế Pháp: thanh toán dịch vụ PCO", url: "" }
+        ]
+      },
+      {
+        id: "sweden",
+        name: "Thụy Điển",
+        lat: 62.0,
+        lng: 15.0,
+        labelOffset: { x: 16, y: -16 },
+        labelAnchor: "start",
+        highlight: "10 nhóm dịch vụ hỗ trợ theo luật LSS",
+        policy: "Luật Hỗ trợ và Dịch vụ cho một số người khuyết tật (LSS, 1993:387).",
+        summary: "Điều 1 của luật LSS nêu rõ người tự kỷ thuộc nhóm đối tượng của luật với 10 nhóm dịch vụ hỗ trợ. Người tự kỷ có thể đề nghị chính quyền địa phương đánh giá nhu cầu nếu nhu cầu chưa được đáp ứng bằng cách khác, tùy thuộc điều kiện cụ thể.",
+        notice: "Quyền hưởng từng dịch vụ phụ thuộc điều kiện cụ thể; người sử dụng có thể phải trả tiền thuê nhà, ăn uống và một số chi phí sinh hoạt.",
+        mechanism: "Các dịch vụ theo luật gồm: tư vấn chuyên môn, hỗ trợ cá nhân, người đồng hành, người liên hệ hỗ trợ, dịch vụ thay thế người chăm sóc tại nhà, lưu trú ngắn hạn ngoài gia đình, chăm sóc ngắn hạn cho học sinh trên 12 tuổi, nhà ở có hỗ trợ dành cho trẻ và thanh thiếu niên, nhà ở có hỗ trợ dành cho người trưởng thành, và hoạt động ban ngày dành cho nhóm đủ điều kiện. Nhà ở tập thể có nhân viên hỗ trợ sinh hoạt là một lựa chọn, không phải hình thức bắt buộc.",
+        eligibility: "Điều 1 của luật LSS nêu rõ người tự kỷ thuộc nhóm đối tượng của luật. Người tự kỷ có thể đề nghị chính quyền địa phương đánh giá nhu cầu và quyết định dịch vụ phù hợp nếu nhu cầu chưa được đáp ứng bằng cách khác. Quyền hưởng từng dịch vụ phụ thuộc điều kiện cụ thể; người sử dụng có thể phải trả tiền thuê nhà, ăn uống và một số chi phí sinh hoạt.",
+        lesson: "Xây dựng mạng lưới hỗ trợ sinh sống lâu dài, dịch vụ nghỉ thay cho người chăm sóc và hoạt động ban ngày.",
+        sources: [
+          { label: "Quốc hội Thụy Điển: LSS, Điều 1, 7 và 9", url: "" },
+          { label: "Cơ quan Y tế và Phúc lợi: hướng dẫn 2024 về ADHD và tự kỷ", url: "" },
+          { label: "Nhà ở có dịch vụ hỗ trợ", url: "" }
+        ]
+      },
+      {
+        id: "brazil",
+        name: "Brazil",
+        lat: -10.8,
+        lng: -52.9,
+        labelOffset: { x: 0, y: 20 },
+        labelAnchor: "middle",
+        highlight: "Luật riêng về quyền của người tự kỷ và thẻ nhận diện miễn phí",
+        policy: "Luật 12.764/2012 (Berenice Piana); Nghị định 8.368/2014; Luật 13.977/2020 (Romeo Mion).",
+        summary: "Luật Berenice Piana và Nghị định 8.368 công nhận người tự kỷ được xem là người khuyết tật cho mọi mục đích pháp lý, có quyền tiếp cận hệ thống y tế công SUS và giáo dục hòa nhập. Luật Romeo Mion thiết lập thẻ nhận diện CIPTEA cấp miễn phí để tạo thuận lợi khi tiếp cận dịch vụ.",
+        notice: "Thẻ CIPTEA không đồng nghĩa người mang thẻ tự động được nhận mọi khoản trợ cấp.",
+        mechanism: "Luật Berenice Piana thiết lập chính sách quốc gia bảo vệ quyền của người tự kỷ. Nghị định 8.368 xác nhận người tự kỷ được xem là người khuyết tật cho mọi mục đích pháp lý, có quyền tiếp cận hệ thống y tế công SUS và giáo dục hòa nhập. Khi có nhu cầu được xác nhận, học sinh tự kỷ có quyền được bố trí người hỗ trợ chuyên biệt trong môi trường học đường. Luật Romeo Mion thiết lập thẻ nhận diện người rối loạn phổ tự kỷ (CIPTEA), cấp miễn phí bởi cơ quan có thẩm quyền của bang hoặc địa phương, tạo thuận lợi để nhận diện và được ưu tiên tiếp cận các dịch vụ công và tư.",
+        eligibility: "Áp dụng cho người tự kỷ theo quy định pháp luật Brazil; quyền có người hỗ trợ chuyên biệt trong trường học áp dụng khi có nhu cầu được xác nhận. Thẻ CIPTEA do cơ quan có thẩm quyền của bang hoặc địa phương cấp miễn phí, không đồng nghĩa người mang thẻ tự động được nhận mọi khoản trợ cấp.",
+        lesson: "Quy định rõ vị thế pháp lý và đơn giản hóa việc chứng minh nhu cầu hỗ trợ khi tiếp cận dịch vụ.",
+        sources: [
+          { label: "Luật 12.764/2012", url: "" },
+          { label: "Nghị định 8.368/2014", url: "" },
+          { label: "Luật 13.977/2020", url: "" },
+          { label: "Bộ Y tế Brazil: thẻ CIPTEA", url: "" }
+        ]
+      },
+      {
+        id: "india",
+        name: "Ấn Độ",
+        lat: 22.0,
+        lng: 79.0,
+        labelOffset: { x: 0, y: 20 },
+        labelAnchor: "middle",
+        highlight: "Ít nhất 4% vị trí tuyển dụng trong cơ quan nhà nước dành cho người khuyết tật đủ điều kiện",
+        policy: "Rights of Persons with Disabilities Act 2016, Điều 2(r), 33 và 34.",
+        summary: "Luật năm 2016 quy định tối thiểu 4% số vị trí cần tuyển thuộc từng nhóm chức danh trong cơ quan nhà nước cho người khuyết tật đạt mức chuẩn, trong đó 1% dành chung cho các nhóm gồm tự kỷ và một số dạng khuyết tật khác. Người ứng tuyển phải đáp ứng điều kiện khuyết tật đạt mức chuẩn và yêu cầu vị trí.",
+        notice: "Đây không phải tỷ lệ 1% dành riêng cho người tự kỷ, cũng không phải chỉ tiêu áp dụng cho mọi doanh nghiệp tư nhân.",
+        mechanism: "Luật năm 2016 quy định tối thiểu 4% số vị trí cần tuyển thuộc từng nhóm chức danh trong các cơ quan nhà nước được dành cho người khuyết tật đạt mức chuẩn theo luật. Trong đó 1% dành chung cho các nhóm tự kỷ, khuyết tật trí tuệ, khuyết tật học tập đặc thù, khuyết tật tâm thần và đa khuyết tật theo khoản (d) và (e) của Điều 34.",
+        eligibility: "Người ứng tuyển phải đáp ứng điều kiện khuyết tật đạt mức chuẩn (thông thường ít nhất 40% đối với dạng đã xác định có thể chứng nhận theo luật), yêu cầu của vị trí và quy định tuyển dụng; có một số ngoại lệ theo luật. Đây không phải tỷ lệ 1% dành riêng cho người tự kỷ, cũng không phải chỉ tiêu áp dụng cho mọi doanh nghiệp tư nhân.",
+        lesson: "Tạo cơ hội tiếp cận việc làm khu vực công bằng chính sách tuyển dụng có chỉ tiêu rõ ràng.",
+        sources: [
+          { label: "India Code: Luật 2016, Điều 34", url: "" },
+          { label: "India Code: định nghĩa benchmark disability", url: "" }
+        ]
+      }
+    ];
+
+    const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let activeIndex = -1;
+    let isAutoRotate = !prefersReducedMotion;
+    let baseScale = 230;
+    let currentScale = 230;
+    let rotation = [-15, -18, 0];
+    let landGeo = null;
+    let mapUnitFeatures = [];
+    let rotateTimer = null;
+
+    const listEl = document.getElementById("country-list");
+    const cardEl = document.getElementById("info-card");
+    const cardTitleEl = document.getElementById("card-title");
+    const cardHighlightEl = document.getElementById("card-highlight");
+    const cardPolicyEl = document.getElementById("card-policy");
+    const cardSummaryEl = document.getElementById("card-summary");
+    const cardNoticeEl = document.getElementById("card-notice");
+    const cardMechanismEl = document.getElementById("card-mechanism");
+    const cardEligibilityEl = document.getElementById("card-eligibility");
+    const cardLessonEl = document.getElementById("card-lesson");
+    const cardSourcesEl = document.getElementById("card-sources");
+    const cardCounterEl = document.getElementById("card-counter");
+
+    const toggleDetailsBtn = document.getElementById("toggle-details");
+    const detailsToggleTextEl = document.getElementById("details-toggle-text");
+    const detailsArrowEl = document.getElementById("details-arrow");
+    const detailsContentEl = document.getElementById("card-details");
+
+    const closeCardBtn = document.getElementById("close-card");
+    const prevBtn = document.getElementById("prev-country");
+    const nextBtn = document.getElementById("next-country");
+    const toggleRotateBtn = document.getElementById("toggle-rotate");
+    const resetViewBtn = document.getElementById("reset-view");
+    const fallbackEl = document.getElementById("globe-fallback");
+    const stageHintEl = document.querySelector(".stage-hint");
+
+    // Tạo danh sách 11 nút quốc gia
+    function renderCountryList() {
+      listEl.innerHTML = "";
+      COUNTRIES.forEach((country, idx) => {
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "country-btn";
+        btn.dataset.index = String(idx);
+        btn.innerHTML = `<span class="dot" aria-hidden="true"></span><span>${country.name}</span>`;
+        btn.addEventListener("click", () => selectCountry(idx));
+        li.appendChild(btn);
+        listEl.appendChild(li);
+      });
+    }
+
+    function updateRotateButton() {
+      toggleRotateBtn.setAttribute("aria-pressed", String(isAutoRotate));
+      toggleRotateBtn.textContent = isAutoRotate ? "Tắt tự xoay" : "Bật tự xoay";
+    }
+
+    function setAutoRotate(val) {
+      isAutoRotate = val;
+      updateRotateButton();
+      if (isAutoRotate) {
+        startAutoRotate();
+      } else if (rotateTimer) {
+        rotateTimer.stop();
+        rotateTimer = null;
+      }
+    }
+
+    function updateActiveList() {
+      document.querySelectorAll(".country-btn").forEach((btn, idx) => {
+        btn.classList.toggle("active", idx === activeIndex);
+      });
+    }
+
+    function setDetailsExpanded(expanded) {
+      detailsContentEl.classList.toggle("expanded", expanded);
+      toggleDetailsBtn.setAttribute("aria-expanded", String(expanded));
+      detailsToggleTextEl.textContent = expanded ? "Thu gọn chi tiết" : "Xem chi tiết";
+      detailsArrowEl.textContent = expanded ? "▴" : "▾";
+    }
+
+    function selectCountry(idx) {
+      if (idx < 0 || idx >= COUNTRIES.length) return;
+      activeIndex = idx;
+      const country = COUNTRIES[idx];
+
+      setAutoRotate(false);
+
+      cardTitleEl.textContent = country.name;
+      cardHighlightEl.textContent = country.highlight;
+      cardPolicyEl.textContent = country.policy;
+      cardSummaryEl.textContent = country.summary;
+      cardNoticeEl.textContent = country.notice;
+      cardMechanismEl.textContent = country.mechanism;
+      cardEligibilityEl.textContent = country.eligibility;
+      cardLessonEl.textContent = country.lesson;
+      cardCounterEl.textContent = `${idx + 1} / ${COUNTRIES.length}`;
+
+      cardSourcesEl.innerHTML = "";
+      country.sources.forEach((src) => {
+        const li = document.createElement("li");
+        if (src.url && src.url.trim() !== "") {
+          const a = document.createElement("a");
+          a.href = src.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = src.label;
+          li.appendChild(a);
+        } else {
+          li.textContent = src.label;
+        }
+        cardSourcesEl.appendChild(li);
+      });
+
+      setDetailsExpanded(false);
+      cardEl.classList.add("open");
+      cardEl.setAttribute("aria-hidden", "false");
+      updateActiveList();
+
+      flyToCountry(country);
+    }
+
+    function closeCard() {
+      cardEl.classList.remove("open");
+      cardEl.setAttribute("aria-hidden", "true");
+      activeIndex = -1;
+      updateActiveList();
+      const target = getViewportLayout(false);
+      updateHintPosition(false);
+      animateView(rotation, target.scale, target.cx, target.cy);
+    }
+
+    function navigateCountry(step) {
+      if (activeIndex === -1) {
+        selectCountry(0);
+        return;
+      }
+      const nextIdx = (activeIndex + step + COUNTRIES.length) % COUNTRIES.length;
+      selectCountry(nextIdx);
+    }
+
+    toggleDetailsBtn.addEventListener("click", () => {
+      const expanded = toggleDetailsBtn.getAttribute("aria-expanded") === "true";
+      setDetailsExpanded(!expanded);
+    });
+    closeCardBtn.addEventListener("click", closeCard);
+    prevBtn.addEventListener("click", () => navigateCountry(-1));
+    nextBtn.addEventListener("click", () => navigateCountry(1));
+    toggleRotateBtn.addEventListener("click", () => setAutoRotate(!isAutoRotate));
+
+    resetViewBtn.addEventListener("click", () => {
+      setAutoRotate(false);
+      const isOpen = cardEl.classList.contains("open");
+      const target = getViewportLayout(isOpen);
+      animateView([-15, -18, 0], target.scale, target.cx, target.cy);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && cardEl.classList.contains("open")) {
+        closeCard();
+      } else if (event.key === "ArrowRight" && cardEl.classList.contains("open")) {
+        navigateCountry(1);
+      } else if (event.key === "ArrowLeft" && cardEl.classList.contains("open")) {
+        navigateCountry(-1);
+      }
+    });
+
+    // Thiết lập quả địa cầu phẳng bằng D3.js (SVG)
+    const svg = d3.select("#globe-svg");
+    let width = 640;
+    let height = 560;
+    let cx = width / 2;
+    let cy = height / 2;
+
+    const projection = d3.geoOrthographic().clipAngle(90);
+    const path = d3.geoPath(projection);
+
+    const defs = svg.append("defs");
+    const clipCircle = defs.append("clipPath")
+      .attr("id", "globe-clip")
+      .append("circle");
+
+    const globeGroup = svg.append("g").attr("class", "globe-root");
+
+    // 1. Nền biển xanh phẳng #2F8FD0
+    const oceanCircle = globeGroup.append("circle")
+      .attr("fill", "#2F8FD0");
+
+    // 2. Đất liền xanh lá nhạt #B7D77A (không vẽ đường biên giới)
+    const landPath = globeGroup.append("path")
+      .attr("fill", "#B7D77A")
+      .attr("stroke", "none")
+      .attr("clip-path", "url(#globe-clip)");
+
+    // 2b. Lớp tô sáng lãnh thổ quốc gia đang chọn (bám đúng mặt nhìn thấy của quả cầu)
+    const highlightLayer = globeGroup.append("g")
+      .attr("class", "highlight-layer")
+      .attr("clip-path", "url(#globe-clip)");
+
+    const highlightPath = highlightLayer.append("path")
+      .attr("class", "active-territory")
+      .style("display", "none");
+
+    const singaporeRing = highlightLayer.append("circle")
+      .attr("class", "singapore-ring")
+      .attr("r", 11)
+      .style("display", "none");
+
+    // 3. Viền tròn mảnh màu #1F6FA8 (phẳng hoàn toàn, không bóng đổ, không gradient, không phát sáng)
+    const outlineCircle = globeGroup.append("circle")
+      .attr("fill", "none")
+      .attr("stroke", "#1F6FA8")
+      .attr("stroke-width", "1.5");
+
+    // 4. Lớp chứa 11 ghim cam viền trắng và nhãn
+    const pinsLayer = globeGroup.append("g").attr("class", "pins-layer");
+
+    function getViewportLayout(isCardOpen) {
+      const stage = document.querySelector(".stage");
+      const w = Math.max(300, stage.clientWidth);
+      const h = Math.max(320, stage.clientHeight);
+      const isDesktop = window.innerWidth > 900;
+
+      if (isCardOpen && isDesktop) {
+        const cardWidth = Math.min(460, window.innerWidth - 48);
+        const reservedRight = cardWidth + 24;
+        const availableWidth = Math.max(240, w - reservedRight);
+        return {
+          width: w,
+          height: h,
+          cx: availableWidth / 2,
+          cy: h / 2,
+          scale: Math.min(availableWidth, h) * 0.41,
+          availableWidth
+        };
+      }
+
+      return {
+        width: w,
+        height: h,
+        cx: w / 2,
+        cy: h / 2,
+        scale: Math.min(w, h) * 0.42,
+        availableWidth: w
+      };
+    }
+
+    function updateHintPosition(isCardOpen) {
+      if (!stageHintEl) return;
+      const layout = getViewportLayout(isCardOpen);
+      const isDesktop = window.innerWidth > 900;
+      if (isCardOpen && isDesktop) {
+        stageHintEl.style.left = `${layout.cx}px`;
+        stageHintEl.style.maxWidth = `${Math.max(180, layout.availableWidth - 20)}px`;
+        stageHintEl.style.whiteSpace = layout.availableWidth < 430 ? "normal" : "nowrap";
+        stageHintEl.style.textAlign = "center";
+      } else {
+        stageHintEl.style.left = "50%";
+        stageHintEl.style.maxWidth = "";
+        stageHintEl.style.whiteSpace = "nowrap";
+        stageHintEl.style.textAlign = "";
+      }
+    }
+
+    function updateSizing() {
+      const isOpen = cardEl.classList.contains("open");
+      const layout = getViewportLayout(isOpen);
+      width = layout.width;
+      height = layout.height;
+      cx = layout.cx;
+      cy = layout.cy;
+      baseScale = layout.scale;
+      currentScale = layout.scale;
+      svg.attr("viewBox", `0 0 ${width} ${height}`);
+      updateHintPosition(isOpen);
+      renderGlobe();
+    }
+
+    function renderPins() {
+      const centerGeo = projection.invert([cx, cy]);
+      if (!centerGeo) return;
+
+      const visible = COUNTRIES.map((d, idx) => {
+        const dist = d3.geoDistance([d.lng, d.lat], centerGeo);
+        return { d, idx, isVisible: dist < Math.PI / 2 - 0.04, coords: projection([d.lng, d.lat]) };
+      }).filter((item) => item.isVisible && item.coords);
+
+      const groups = pinsLayer.selectAll("g.pin-group")
+        .data(visible, (item) => item.d.id);
+
+      groups.exit().remove();
+
+      const entered = groups.enter()
+        .append("g")
+        .attr("class", "pin-group")
+        .attr("role", "button")
+        .attr("tabindex", "0")
+        .attr("aria-label", (item) => `Xem chính sách tại ${item.d.name}`)
+        .on("click", (event, item) => {
+          event.stopPropagation();
+          selectCountry(item.idx);
+        })
+        .on("keydown", (event, item) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            selectCountry(item.idx);
+          }
+        });
+
+      // Vòng bấm vô hình rộng hơn cho dễ chạm
+      entered.append("circle")
+        .attr("r", 16)
+        .attr("fill", "transparent");
+
+      // Vòng tròn cam khi focus bằng bàn phím (:focus-visible)
+      entered.append("circle")
+        .attr("class", "pin-focus-ring")
+        .attr("cx", 0)
+        .attr("cy", -16)
+        .attr("r", 13.5);
+
+      // Ghim màu cam #F28C38 viền trắng
+      entered.append("path")
+        .attr("class", "pin-shape")
+        .attr("d", "M 0 0 C -6 -6 -9 -11 -9 -16 A 9 9 0 1 1 9 -16 C 9 -11 6 -6 0 0 Z")
+        .attr("fill", "#F28C38")
+        .attr("stroke", "#FFFFFF")
+        .attr("stroke-width", "2.2");
+
+      entered.append("circle")
+        .attr("cx", 0)
+        .attr("cy", -16)
+        .attr("r", 3.2)
+        .attr("fill", "#FFFFFF");
+
+      entered.append("rect")
+        .attr("class", "pin-label-bg")
+        .attr("rx", 7)
+        .attr("ry", 7)
+        .attr("height", 22);
+
+      entered.append("text")
+        .attr("class", "pin-label-text")
+        .attr("dominant-baseline", "middle")
+        .text((item) => item.d.name);
+
+      const merged = entered.merge(groups);
+      merged
+        .classed("active", (item) => item.idx === activeIndex)
+        .attr("transform", (item) => `translate(${item.coords[0]}, ${item.coords[1]})`);
+
+      merged.each(function (item) {
+        const g = d3.select(this);
+        const isActive = item.idx === activeIndex;
+        const text = g.select("text");
+        const bg = g.select("rect.pin-label-bg");
+        const off = item.d.labelOffset || { x: 0, y: 20 };
+        const anchor = item.d.labelAnchor || "middle";
+
+        g.select("path.pin-shape")
+          .attr("transform", isActive ? "scale(1.22)" : "scale(1)");
+        g.select("circle[cy='-16']:not(.pin-focus-ring)")
+          .attr("transform", isActive ? "scale(1.22)" : "scale(1)");
+        g.select("circle.pin-focus-ring")
+          .attr("transform", isActive ? "scale(1.22)" : "scale(1)");
+
+        text
+          .attr("x", off.x)
+          .attr("y", off.y)
+          .attr("text-anchor", anchor);
+
+        const bbox = text.node().getBBox();
+        bg
+          .attr("x", bbox.x - 7)
+          .attr("y", bbox.y - 3)
+          .attr("width", bbox.width + 14)
+          .attr("height", bbox.height + 6);
+      });
+    }
+
+    function renderGlobe() {
+      projection.scale(currentScale).translate([cx, cy]).rotate(rotation);
+      const r = projection.scale();
+
+      clipCircle.attr("cx", cx).attr("cy", cy).attr("r", r);
+      oceanCircle.attr("cx", cx).attr("cy", cy).attr("r", r);
+      outlineCircle.attr("cx", cx).attr("cy", cy).attr("r", r);
+
+      if (landGeo) {
+        landPath.attr("d", path(landGeo));
+      }
+      renderHighlight();
+      renderPins();
+    }
+
+    // Lọc lấy chính quốc Pháp (Metropolitan France + đảo Corse)
+    function filterMetropolitanFrance(feature) {
+      if (!feature || !feature.geometry) return feature;
+      const inMetro = (ring) => ring && ring.some(([lng, lat]) => lat > 41 && lng > -6 && lng < 10.5);
+      if (feature.geometry.type === "MultiPolygon") {
+        const filtered = feature.geometry.coordinates.filter((poly) => inMetro(poly[0]));
+        return {
+          ...feature,
+          geometry: { type: "MultiPolygon", coordinates: filtered }
+        };
+      }
+      return feature;
+    }
+
+    // Tìm GeoJSON feature khớp đúng 11 quốc gia từ ne_50m_admin_0_map_units.geojson
+    function getCountryFeature(country) {
+      if (!country || !mapUnitFeatures.length) return null;
+      const id = country.id;
+      const match = (f) => {
+        const p = f.properties || {};
+        const gu = p.GU_A3 || "";
+        const adm = p.ADM0_A3 || "";
+        const su = p.SU_A3 || "";
+        const name = p.NAME || p.GEOUNIT || "";
+
+        if (id === "england") {
+          return gu === "ENG" || su === "ENG" || name === "England";
+        }
+        if (id === "france") {
+          return su === "FXX" || (adm === "FRA" && (gu === "FRA" || name === "France"));
+        }
+        if (id === "australia") return adm === "AUS" || gu === "AUS";
+        if (id === "usa") return adm === "USA" || gu === "USA";
+        if (id === "japan") return adm === "JPN" || gu === "JPN";
+        if (id === "south-korea") return adm === "KOR" || gu === "KOR";
+        if (id === "singapore") return adm === "SGP" || gu === "SGP";
+        if (id === "canada") return adm === "CAN" || gu === "CAN";
+        if (id === "sweden") return adm === "SWE" || gu === "SWE";
+        if (id === "brazil") return adm === "BRA" || gu === "BRA";
+        if (id === "india") return adm === "IND" || gu === "IND";
+        return false;
+      };
+
+      const found = mapUnitFeatures.filter(match);
+      if (!found.length) return null;
+
+      if (id === "france") {
+        const metroFeatures = found.map(filterMetropolitanFrance).filter((f) => f.geometry.coordinates.length > 0);
+        return { type: "FeatureCollection", features: metroFeatures };
+      }
+      return { type: "FeatureCollection", features: found };
+    }
+
+    function renderHighlight() {
+      if (activeIndex < 0 || activeIndex >= COUNTRIES.length) {
+        highlightPath.style("display", "none");
+        singaporeRing.style("display", "none");
+        return;
+      }
+
+      const country = COUNTRIES[activeIndex];
+      const feature = getCountryFeature(country);
+      const centerGeo = projection.invert([cx, cy]);
+
+      if (feature) {
+        const dStr = path(feature);
+        if (dStr) {
+          highlightPath.attr("d", dStr).style("display", null);
+        } else {
+          highlightPath.style("display", "none");
+        }
+      } else {
+        highlightPath.style("display", "none");
+      }
+
+      // Vòng tròn phát sáng đặc biệt cho Singapore vì diện tích rất nhỏ
+      if (country.id === "singapore" && centerGeo) {
+        const dist = d3.geoDistance([country.lng, country.lat], centerGeo);
+        const coords = projection([country.lng, country.lat]);
+        if (dist < Math.PI / 2 - 0.04 && coords) {
+          singaporeRing
+            .attr("cx", coords[0])
+            .attr("cy", coords[1])
+            .style("display", null);
+        } else {
+          singaporeRing.style("display", "none");
+        }
+      } else {
+        singaporeRing.style("display", "none");
+      }
+    }
+
+    function animateView(targetRotation, targetScale, targetCx, targetCy) {
+      if (prefersReducedMotion) {
+        rotation = targetRotation;
+        currentScale = targetScale;
+        cx = targetCx;
+        cy = targetCy;
+        renderGlobe();
+        return;
+      }
+      const rotInterp = d3.interpolate(rotation, targetRotation);
+      const scaleInterp = d3.interpolate(currentScale, targetScale);
+      const cxInterp = d3.interpolate(cx, targetCx);
+      const cyInterp = d3.interpolate(cy, targetCy);
+      d3.transition()
+        .duration(650)
+        .ease(d3.easeCubicOut)
+        .tween("globe-fly", () => (t) => {
+          rotation = rotInterp(t);
+          currentScale = scaleInterp(t);
+          cx = cxInterp(t);
+          cy = cyInterp(t);
+          renderGlobe();
+        });
+    }
+
+    function flyToCountry(country) {
+      const layout = getViewportLayout(true);
+      updateHintPosition(true);
+      const targetRot = [-country.lng, -country.lat, 0];
+      // Phóng to hơn khi chọn Singapore để dễ quan sát
+      const targetScale = country.id === "singapore" ? layout.scale * 1.65 : layout.scale;
+      animateView(targetRot, targetScale, layout.cx, layout.cy);
+    }
+
+    function startAutoRotate() {
+      if (rotateTimer) rotateTimer.stop();
+      rotateTimer = d3.timer(() => {
+        if (!isAutoRotate) return;
+        rotation[0] += 0.14;
+        renderGlobe();
+      });
+    }
+
+    // Kéo để xoay
+    const drag = d3.drag()
+      .on("start", () => {
+        if (isAutoRotate) setAutoRotate(false);
+      })
+      .on("drag", (event) => {
+        const sensitivity = 75 / currentScale;
+        rotation[0] += event.dx * sensitivity;
+        rotation[1] = Math.max(-75, Math.min(75, rotation[1] - event.dy * sensitivity));
+        renderGlobe();
+      });
+
+    svg.call(drag);
+
+    // Cuộn chuột / chụm hai ngón để phóng to, thu nhỏ
+    svg.on("wheel", (event) => {
+      event.preventDefault();
+      if (isAutoRotate) setAutoRotate(false);
+      const factor = event.deltaY < 0 ? 1.09 : 0.92;
+      currentScale = Math.max(baseScale * 0.72, Math.min(baseScale * 2.2, currentScale * factor));
+      renderGlobe();
+    }, { passive: false });
+    // Tải dữ liệu ranh giới ne_50m_admin_0_map_units.geojson qua CDN jsDelivr
+    async function initMap() {
+      if (typeof d3 === "undefined") {
+        fallbackEl.classList.add("visible");
+        return;
+      }
+      updateSizing();
+      window.addEventListener("resize", updateSizing);
+
+      try {
+        const geojson = await d3.json("https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_50m_admin_0_map_units.geojson");
+        landGeo = geojson;
+        mapUnitFeatures = geojson.features || [];
+        renderGlobe();
+        if (isAutoRotate) startAutoRotate();
+      } catch (err) {
+        console.error("Không tải được dữ liệu Natural Earth:", err);
+        fallbackEl.classList.add("visible");
+      }
+    }
+
+    renderCountryList();
+    updateRotateButton();
+    initMap();
+  </script>
+</body>
+</html>
