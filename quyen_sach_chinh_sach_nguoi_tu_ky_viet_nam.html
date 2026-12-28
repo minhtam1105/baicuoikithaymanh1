@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hành trình chính sách dành cho người tự kỷ tại Việt Nam (2010 – 2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-page: #FFF8F1;
+      --paper: #FFFDF9;
+      --paper-edge: #EFE7DA;
+      --paper-edge-dark: #DDD2C1;
+      --cover: #274B5A;
+      --cover-dark: #1D3945;
+      --gold: #E5C88F;
+      --gold-soft: rgba(229, 200, 143, 0.35);
+      --text-main: #24313A;
+      --text-muted: #5A6B76;
+
+      --page-w: 440px;
+      --page-h: 560px;
+      --flip-duration: 0.8s;
+      --flip-ease: cubic-bezier(0.645, 0.045, 0.355, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Khung tổng thể căn giữa gọn gàng trong 750px chiều cao */
+    .app-shell {
+      min-height: 100vh;
+      max-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 20px 16px;
+      gap: 20px;
+    }
+
+    /* ============================
+       DESKTOP: CUỐN SÁCH 3D
+       ============================ */
+    .book-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 2200px;
+      width: 100%;
+      max-width: 1020px;
+      height: var(--page-h);
+      margin: 0 auto;
+    }
+
+    /* Bóng đổ mềm dưới sách */
+    .book-shadow {
+      position: absolute;
+      bottom: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(var(--page-w) * 1.96);
+      height: 36px;
+      background: radial-gradient(ellipse at center, rgba(36, 49, 58, 0.22) 0%, rgba(36, 49, 58, 0.07) 48%, transparent 76%);
+      pointer-events: none;
+      transition: width 0.6s ease, transform 0.6s ease;
+      z-index: 0;
+    }
+
+    .book-stage.is-cover .book-shadow {
+      width: calc(var(--page-w) * 1.02);
+      transform: translateX(-5%);
+    }
+
+    .book-stage.is-back .book-shadow {
+      width: calc(var(--page-w) * 1.02);
+      transform: translateX(-95%);
+    }
+
+    /* Khung sách giữ trục gáy ở giữa */
+    .book {
+      position: relative;
+      width: calc(var(--page-w) * 2);
+      height: var(--page-h);
+      transform-style: preserve-3d;
+      transition: transform 0.7s var(--flip-ease);
+      z-index: 2;
+    }
+
+    /* Khi đóng bìa trước: dịch sách sang trái để bìa nằm giữa màn hình */
+    .book-stage.is-cover .book {
+      transform: translateX(calc(var(--page-w) * -0.5));
+    }
+
+    /* Khi đóng bìa sau: dịch sách sang phải để bìa sau nằm giữa màn hình */
+    .book-stage.is-back .book {
+      transform: translateX(calc(var(--page-w) * 0.5));
+    }
+
+    /* Đường gáy sách trung tâm */
+    .book-spine-shadow {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 44px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(36, 49, 58, 0.05) 34%,
+        rgba(36, 49, 58, 0.14) 50%,
+        rgba(36, 49, 58, 0.05) 66%,
+        transparent 100%
+      );
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .book-stage.is-open .book-spine-shadow {
+      opacity: 1;
+    }
+
+    /* Các lá trang (mỗi sheet có mặt trước và mặt sau) */
+    .sheet {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: var(--page-w);
+      height: var(--page-h);
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform var(--flip-duration) var(--flip-ease);
+      will-change: transform;
+    }
+
+    .sheet.is-flipped {
+      transform: rotateY(-180deg);
+    }
+
+    /* Mặt trước & mặt sau của một lá trang */
+    .page-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background-color: var(--paper);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-front {
+      border-radius: 0 12px 12px 0;
+      border: 1px solid #E8DFD2;
+      border-left: none;
+      box-shadow:
+        inset 14px 0 22px -12px rgba(36, 49, 58, 0.12),
+        4px 0 0 -1px #F3ECE0,
+        7px 0 0 -2px #E5DAC9,
+        10px 0 0 -3px #F3ECE0,
+        13px 0 0 -4px #D8CBB8;
+      cursor: pointer;
+    }
+
+    .page-back {
+      transform: rotateY(180deg);
+      border-radius: 12px 0 0 12px;
+      border: 1px solid #E8DFD2;
+      border-right: none;
+      box-shadow:
+        inset -14px 0 22px -12px rgba(36, 49, 58, 0.12),
+        -4px 0 0 -1px #F3ECE0,
+        -7px 0 0 -2px #E5DAC9,
+        -10px 0 0 -3px #F3ECE0,
+        -13px 0 0 -4px #D8CBB8;
+      cursor: pointer;
+    }
+
+    /* Bóng đổ động chạy theo trang khi đang lật */
+    .page-face::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .page-front::after {
+      background: linear-gradient(90deg, rgba(36, 49, 58, 0.16) 0%, transparent 45%);
+    }
+
+    .page-back::after {
+      background: linear-gradient(270deg, rgba(36, 49, 58, 0.16) 0%, transparent 45%);
+    }
+
+    .sheet.is-flipping .page-front::after,
+    .sheet.is-flipping .page-back::after {
+      opacity: 1;
+    }
+
+    /* Bìa vải xanh đậm #274B5A */
+    .cover-face {
+      background-color: var(--cover);
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0),
+        radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 0),
+        linear-gradient(135deg, #2B5465 0%, #274B5A 55%, #1E3B47 100%);
+      background-size: 6px 6px, 6px 6px, 100% 100%;
+      background-position: 0 0, 3px 3px, 0 0;
+      color: #FDF7EC;
+      border-color: #1D3945;
+      padding: 46px 40px;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      box-shadow:
+        inset 10px 0 18px rgba(0, 0, 0, 0.25),
+        inset -2px 0 0 rgba(229, 200, 143, 0.2),
+        6px 0 0 -1px #EFE7DA,
+        10px 0 0 -2px #D5C8B5,
+        14px 0 0 -3px #1F3C48;
+    }
+
+    .cover-back-face {
+      background-color: var(--cover);
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0),
+        linear-gradient(225deg, #2B5465 0%, #274B5A 55%, #1E3B47 100%);
+      background-size: 6px 6px, 100% 100%;
+      color: #FDF7EC;
+      border-color: #1D3945;
+      padding: 36px 34px;
+      justify-content: flex-start;
+      box-shadow:
+        inset -10px 0 18px rgba(0, 0, 0, 0.25),
+        -6px 0 0 -1px #EFE7DA,
+        -10px 0 0 -2px #D5C8B5,
+        -14px 0 0 -3px #1F3C48;
+    }
+
+    .cover-frame {
+      position: absolute;
+      inset: 18px;
+      border: 1px solid var(--gold-soft);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    .cover-eyebrow {
+      margin: 12px 0 0;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .cover-title-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .cover-title {
+      margin: 0;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 31px;
+      font-weight: 700;
+      line-height: 1.32;
+      color: #FFFDF7;
+    }
+
+    .cover-ornament {
+      width: 64px;
+      height: 1px;
+      background-color: var(--gold);
+      opacity: 0.7;
+    }
+
+    .cover-years {
+      margin: 0;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+    }
+
+    .open-book-btn {
+      margin-bottom: 10px;
+      padding: 11px 28px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background-color: rgba(229, 200, 143, 0.12);
+      color: #FFFDF7;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .open-book-btn:hover {
+      background-color: var(--gold);
+      color: var(--cover-dark);
+    }
+
+    .open-book-btn:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    /* Nội dung TRANG TRÁI (Năm lớn + ngày + lĩnh vực + SVG minh họa) */
+    .left-page-inner {
+      flex: 1;
+      padding: 40px 42px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .left-page-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .category-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      border: 1.5px solid var(--accent-color);
+      color: var(--accent-color);
+      background-color: #FFFDF9;
+    }
+
+    .page-year-big {
+      margin: 6px 0 0;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 86px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--accent-color);
+    }
+
+    .page-date-sub {
+      margin: 4px 0 0;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .illustration-box {
+      width: 170px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 8px 0;
+    }
+
+    .left-page-footer {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid #EFE7DA;
+      padding-top: 12px;
+    }
+
+    /* Nội dung TRANG PHẢI (Tên văn bản + từ khóa + nội dung + link) */
+    .right-page-inner {
+      flex: 1;
+      padding: 40px 42px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    .right-page-content {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .doc-index {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .doc-title {
+      margin: 0;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text-main);
+    }
+
+    .doc-keyword {
+      margin: 0;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 21px;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--accent-color);
+      padding-left: 14px;
+      border-left: 3px solid var(--accent-color);
+    }
+
+    .doc-body {
+      margin: 6px 0 0;
+      font-size: 16.5px;
+      line-height: 1.68;
+      color: var(--text-main);
+    }
+
+    .right-page-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid #EFE7DA;
+      padding-top: 14px;
+    }
+
+    .source-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-color);
+      text-decoration: none;
+      padding: 4px 2px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .source-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .source-link:focus-visible {
+      outline: 2px solid var(--accent-color);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .page-num {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* Bìa sau: tóm tắt 7 mốc */
+    .back-cover-title {
+      margin: 4px 0 6px;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 23px;
+      font-weight: 700;
+      color: #FFFDF7;
+      text-align: center;
+    }
+
+    .back-cover-sub {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--gold);
+      text-align: center;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toc-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(229, 200, 143, 0.25);
+      background-color: rgba(255, 255, 255, 0.06);
+      color: #FFFDF7;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 14.5px;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .toc-btn:hover {
+      background-color: rgba(229, 200, 143, 0.16);
+      border-color: var(--gold);
+    }
+
+    .toc-btn:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .toc-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .toc-year {
+      font-weight: 700;
+      color: var(--gold);
+      min-width: 44px;
+    }
+
+    .toc-name {
+      flex: 1;
+      line-height: 1.3;
+    }
+
+    /* ============================
+       THẺ ĐÁNH DẤU TRANG (BOOKMARK TABS)
+       ============================ */
+    .bookmark-tabs {
+      position: absolute;
+      top: 34px;
+      left: calc(50% + var(--page-w) + 12px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 5;
+      transition: opacity 0.35s ease, transform 0.6s var(--flip-ease);
+    }
+
+    .book-stage.is-cover .bookmark-tabs {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-20px);
+    }
+
+    .book-stage.is-back .bookmark-tabs {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .bookmark-tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 60px;
+      padding: 8px 12px 8px 10px;
+      border: none;
+      border-radius: 0 8px 8px 0;
+      background-color: var(--tab-color);
+      color: #FFFFFF;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 2px 2px 8px rgba(36, 49, 58, 0.14);
+      transform-origin: left center;
+      transition: transform 0.2s ease, padding-left 0.2s ease;
+    }
+
+    .bookmark-tab:hover,
+    .bookmark-tab.is-active {
+      transform: translateX(6px);
+      padding-left: 16px;
+    }
+
+    .bookmark-tab:focus-visible {
+      outline: 2px solid var(--text-main);
+      outline-offset: 2px;
+    }
+
+    /* ============================
+       THANH ĐIỀU HƯỚNG DƯỚI SÁCH
+       ============================ */
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      z-index: 10;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid #D9CFC0;
+      background-color: var(--paper);
+      color: var(--text-main);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(36, 49, 58, 0.05);
+      transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .ctrl-btn:hover:not(:disabled) {
+      background-color: #F4EDE2;
+      border-color: #BBAE9B;
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .ctrl-btn:focus-visible {
+      outline: 2px solid var(--cover);
+      outline-offset: 2px;
+    }
+
+    .status-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+      min-width: 118px;
+      text-align: center;
+    }
+
+    /* ============================
+       MOBILE: TRANG ĐƠN (<= 768px)
+       ============================ */
+    .mobile-reader {
+      display: none;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .mobile-page-card {
+      background-color: var(--paper);
+      border: 1px solid #E8DFD2;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(36, 49, 58, 0.1);
+      padding: 28px 24px 22px;
+      min-height: 490px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mobile-page-card.is-cover {
+      background-color: var(--cover);
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0),
+        linear-gradient(135deg, #2B5465 0%, #274B5A 55%, #1E3B47 100%);
+      background-size: 6px 6px, 100% 100%;
+      color: #FFFDF7;
+      border-color: #1D3945;
+      text-align: center;
+      align-items: center;
+      padding: 40px 26px;
+    }
+
+    .mobile-page-card.is-back {
+      background-color: var(--cover);
+      color: #FFFDF7;
+      border-color: #1D3945;
+      padding: 28px 22px;
+    }
+
+    .mobile-year-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .mobile-year {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--accent-color);
+      margin: 0;
+    }
+
+    .mobile-date {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .mobile-illustration {
+      width: 84px;
+      height: 84px;
+      margin: 4px auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 980px) {
+      :root {
+        --page-w: 360px;
+        --page-h: 520px;
+      }
+
+      .page-year-big {
+        font-size: 72px;
+      }
+
+      .left-page-inner,
+      .right-page-inner {
+        padding: 32px 28px 24px;
+      }
+
+      .doc-title {
+        font-size: 23px;
+      }
+
+      .bookmark-tabs {
+        left: calc(50% + var(--page-w) + 6px);
+      }
+
+      .bookmark-tab {
+        min-width: 52px;
+        padding: 6px 8px;
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .app-shell {
+        min-height: 100vh;
+        max-height: none;
+        padding: 18px 16px 24px;
+        gap: 16px;
+      }
+
+      .book-stage {
+        display: none;
+      }
+
+      .mobile-reader {
+        display: block;
+      }
+    }
+
+    /* Chế độ giảm chuyển động: chuyển trang bằng hiệu ứng mờ dần */
+    @media (prefers-reduced-motion: reduce) {
+      .book,
+      .book-shadow,
+      .bookmark-tabs,
+      .bookmark-tab,
+      .sheet {
+        transition: opacity 0.25s ease !important;
+      }
+
+      .sheet {
+        transform: none !important;
+      }
+
+      .sheet.is-flipped {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .page-front::after,
+      .page-back::after {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <!-- DESKTOP: CUỐN SÁCH 3D -->
+    <div class="book-stage is-cover" id="bookStage" aria-label="Sách 3D Hành trình chính sách dành cho người tự kỷ tại Việt Nam">
+      <div class="book-shadow" aria-hidden="true"></div>
+      <div class="book" id="book">
+        <!-- Các lá trang 3D được tạo bằng JavaScript -->
+        <div class="book-spine-shadow" aria-hidden="true"></div>
+      </div>
+
+      <!-- Thẻ đánh dấu trang (Bookmark Tabs) -->
+      <nav class="bookmark-tabs" id="bookmarkTabs" aria-label="Đánh dấu nhanh theo năm"></nav>
+    </div>
+
+    <!-- MOBILE: TRANG ĐƠN -->
+    <section class="mobile-reader" id="mobileReader" aria-label="Phiên bản đọc từng trang trên điện thoại">
+      <div class="mobile-page-card is-cover" id="mobilePageCard"></div>
+    </section>
+
+    <!-- THANH ĐIỀU HƯỚNG -->
+    <div class="controls-bar" aria-label="Điều hướng trang sách">
+      <button type="button" class="ctrl-btn" id="btnPrev" aria-label="Trang trước">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m15 18-6-6 6-6"></path>
+        </svg>
+        <span>Trước</span>
+      </button>
+
+      <span class="status-label" id="statusLabel">Bìa sách</span>
+
+      <button type="button" class="ctrl-btn" id="btnNext" aria-label="Trang tiếp">
+        <span>Tiếp</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m9 18 6-6-6-6"></path>
+        </svg>
+      </button>
+    </div>
+  </main>
+
+  <script>
+    const POLICIES = [
+      {
+        year: '2010',
+        date: '17/6/2010',
+        title: 'Luật Người khuyết tật',
+        category: 'Quyền nền tảng',
+        keyword: 'Quyền nền tảng',
+        color: '#2F6F8F',
+        description:
+          'Bảo đảm quyền chăm sóc sức khỏe, giáo dục, học nghề, việc làm và bảo trợ xã hội cho người khuyết tật. Điều 3 chưa quy định tự kỷ là một dạng khuyết tật độc lập.',
+        link: 'https://vanban.chinhphu.vn/?docid=96045&pageid=27160',
+        icon: 'shield'
+      },
+      {
+        year: '2018',
+        date: '29/01/2018',
+        title: 'Thông tư 03/2018/TT-BGDĐT',
+        category: 'Giáo dục',
+        keyword: 'Giáo dục hòa nhập',
+        color: '#4F8A68',
+        description:
+          'Quy định giáo dục hòa nhập cho người khuyết tật, xây dựng kế hoạch giáo dục cá nhân và điều chỉnh hoạt động học tập phù hợp với khả năng người học.',
+        link: 'https://vanban.chinhphu.vn/default.aspx?docid=193627&pageid=27160',
+        icon: 'book'
+      },
+      {
+        year: '2019',
+        date: '02/01/2019',
+        title: 'Thông tư 01/2019/TT-BLĐTBXH',
+        category: 'Xác định khuyết tật',
+        keyword: 'Khuyết tật khác',
+        color: '#7A679C',
+        description:
+          'Quy định việc xác định mức độ khuyết tật; biểu mẫu xếp rối loạn phổ tự kỷ vào nhóm "khuyết tật khác". Đã được sửa đổi, bổ sung, gần nhất bởi Thông tư 19/2026/TT-BYT.',
+        link: 'https://btxh.moh.gov.vn/portals/0/tailieu/2019/03/admin/tt_01_2019_bldtbxh.pdf',
+        icon: 'document'
+      },
+      {
+        year: '2019',
+        date: '20/11/2019',
+        title: 'Bộ luật Lao động 2019',
+        category: 'Việc làm',
+        keyword: 'Điều 158–160',
+        color: '#C47A35',
+        description:
+          'Điều 158–160 bảo vệ quyền lao động của người khuyết tật, khuyến khích tuyển dụng và yêu cầu bảo đảm điều kiện làm việc phù hợp. Người tự kỷ được công nhận khuyết tật có thể tiếp cận các quyền này.',
+        link: 'https://vanban.chinhphu.vn/?docid=198540&lang=vi&pageid=27160',
+        icon: 'briefcase'
+      },
+      {
+        year: '2020',
+        date: '',
+        title: 'Quyết định 1929/QĐ-TTg',
+        category: 'Trợ giúp xã hội',
+        keyword: '2021–2030',
+        color: '#2F8582',
+        description:
+          'Triển khai chương trình trợ giúp xã hội và phục hồi chức năng giai đoạn 2021–2030, trực tiếp đề cập trẻ em tự kỷ; chú trọng phát hiện sớm, can thiệp, giáo dục và hỗ trợ hòa nhập cộng đồng.',
+        link: 'https://chinhphu.vn/?docid=201752&pageid=27160',
+        icon: 'community'
+      },
+      {
+        year: '2023',
+        date: '',
+        title: 'Quyết định 569',
+        category: 'Phục hồi chức năng',
+        keyword: 'Tầm nhìn 2050',
+        color: '#4A6FB0',
+        description:
+          'Phát triển mạng lưới phục hồi chức năng giai đoạn 2023–2030, tầm nhìn 2050; tăng khả năng phát hiện sớm và tiếp cận dịch vụ phục hồi chức năng tại cộng đồng.',
+        link: 'https://vanban.chinhphu.vn/?classid=2&docid=207941&pageid=27160',
+        icon: 'heartNetwork'
+      },
+      {
+        year: '2026',
+        date: '21/8/2026',
+        title: 'Nghị định 335/2026/NĐ-CP',
+        category: 'Trợ cấp xã hội',
+        keyword: '540.000 đồng',
+        color: '#B45C6E',
+        description:
+          'Quy định trợ cấp xã hội, hỗ trợ chăm sóc và nuôi dưỡng. Mức chuẩn trợ giúp xã hội là 540.000 đồng/tháng (hiệu lực từ 05/10/2026). Người tự kỷ được hưởng theo điều kiện và mức độ khuyết tật.',
+        link: 'https://vanban.chinhphu.vn/default.aspx?classid=1&docid=219249&pageid=27160',
+        icon: 'support'
+      }
+    ];
+
+    // Hình minh họa vector SVG đơn giản, tinh tế theo từng lĩnh vực (không dùng mảnh ghép)
+    function getIllustrationSvg(type, color) {
+      const icons = {
+        shield: `
+          <svg viewBox="0 0 120 120" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" fill="${color}" fill-opacity="0.08"/>
+            <path d="M60 22L88 33V58C88 77 75.5 91.5 60 98C44.5 91.5 32 77 32 58V33L60 22Z" stroke="${color}" stroke-width="3.2" fill="#FFFDF9" stroke-linejoin="round"/>
+            <path d="M60 40V76M44 48H76M47 48L42 61H52L47 48ZM73 48L68 61H78L73 48Z" stroke="${color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>`,
+        book: `
+          <svg viewBox="0 0 120 120" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" fill="${color}" fill-opacity="0.08"/>
+            <path d="M26 38C26 34 30 31 35 31H56C58.5 31 60 33 60 36V85C60 82 57 80 53 80H26V38Z" stroke="${color}" stroke-width="3" fill="#FFFDF9" stroke-linejoin="round"/>
+            <path d="M94 38C94 34 90 31 85 31H64C61.5 31 60 33 60 36V85C60 82 63 80 67 80H94V38Z" stroke="${color}" stroke-width="3" fill="#FFFDF9" stroke-linejoin="round"/>
+            <path d="M36 47H50M36 56H50M70 47H84M70 56H84M70 65H80" stroke="${color}" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>`,
+        document: `
+          <svg viewBox="0 0 120 120" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" fill="${color}" fill-opacity="0.08"/>
+            <rect x="30" y="25" width="46" height="62" rx="6" stroke="${color}" stroke-width="3" fill="#FFFDF9"/>
+            <path d="M40 41H64M40 51H64M40 61H54" stroke="${color}" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="72" cy="70" r="16" stroke="${color}" stroke-width="3.2" fill="#FFFDF9"/>
+            <path d="M84 82L95 93" stroke="${color}" stroke-width="3.8" stroke-linecap="round"/>
+          </svg>`,
+        briefcase: `
+          <svg viewBox="0 0 120 120" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" fill="${color}" fill-opacity="0.08"/>
+            <rect x="24" y="42" width="72" height="46" rx="8" stroke="${color}" stroke-width="3.2" fill="#FFFDF9"/>
+            <path d="M46 42V33C46 29.7 48.7 27 52 27H68C71.3 27 74 29.7 74 33V42" stroke="${color}" stroke-width="3" stroke-linecap="round"/>
+            <path d="M24 60H96" stroke="${color}" stroke-width="2.6"/>
+            <rect x="54" y="55" width="12" height="10" rx="2" stroke="${color}" stroke-width="2.5" fill="#FFFDF9"/>
+          </svg>`,
+        community: `
+          <svg viewBox="0 0 120 120" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" fill="${color}" fill-opacity="0.08"/>
+            <circle cx="60" cy="40" r="10" stroke="${color}" stroke-width="3" fill="#FFFDF9"/>
+            <path d="M42 78C42 66 50 58 60 58C70 58 78 66 78 78" stroke="${color}" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="34" cy="48" r="7.5" stroke="${color}" stroke-width="2.5" fill="#FFFDF9"/>
+            <path d="M22 78C22 69 27 63 34 63" stroke="${color}" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="86" cy="48" r="7.5" stroke="${color}" stroke-width="2.5" fill="#FFFDF9"/>
+            <path d="M98 78C98 69 93 63 86 63" stroke="${color}" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M26 88C45 96 75 96 94 88" stroke="${color}" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>`,
+        heartNetwork: `
+          <svg viewBox="0 0 120 120" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" fill="${color}" fill-opacity="0.08"/>
+            <path d="M60 88C60 88 30 70 30 47C30 37 38 30 47 30C53 30 57.5 33.5 60 38C62.5 33.5 67 30 73 30C82 30 90 37 90 47C90 70 60 88 60 88Z" stroke="${color}" stroke-width="3.2" fill="#FFFDF9" stroke-linejoin="round"/>
+            <circle cx="60" cy="56" r="5" fill="${color}"/>
+            <circle cx="46" cy="48" r="3.5" fill="${color}"/>
+            <circle cx="74" cy="48" r="3.5" fill="${color}"/>
+            <path d="M46 48L60 56L74 48M60 56V70" stroke="${color}" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>`,
+        support: `
+          <svg viewBox="0 0 120 120" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" fill="${color}" fill-opacity="0.08"/>
+            <rect x="26" y="38" width="68" height="48" rx="8" stroke="${color}" stroke-width="3.2" fill="#FFFDF9"/>
+            <path d="M26 52H94" stroke="${color}" stroke-width="2.6"/>
+            <rect x="64" y="60" width="22" height="14" rx="4" stroke="${color}" stroke-width="2.6" fill="#FFFDF9"/>
+            <circle cx="73" cy="67" r="2.2" fill="${color}"/>
+            <path d="M36 67H50M36 74H46" stroke="${color}" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>`
+      };
+      return icons[type] || icons.shield;
+    }
+
+    // Tổng số lá trang (sheet): 8 lá (từ 0 đến 7)
+    // Trạng thái currentSpread từ 0 đến 8:
+    // 0: Đóng bìa trước
+    // 1..7: Đang mở spread của văn bản thứ 1..7
+    // 8: Đóng bìa sau (hiển thị tóm tắt 7 mốc)
+    const TOTAL_SHEETS = POLICIES.length + 1; // 8 sheets
+    let currentSpread = 0;
+
+    const bookStage = document.getElementById('bookStage');
+    const bookEl = document.getElementById('book');
+    const bookmarkTabsEl = document.getElementById('bookmarkTabs');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+    const statusLabel = document.getElementById('statusLabel');
+    const mobilePageCard = document.getElementById('mobilePageCard');
+
+    const sheetEls = [];
+
+    function createLeftPageHtml(policy, index) {
+      const dateText = policy.date ? `Ban hành: ${policy.date}` : 'Năm ban hành';
+      return `
+        <div class="left-page-inner" style="--accent-color: ${policy.color}">
+          <div class="left-page-top">
+            <span class="category-pill">${policy.category}</span>
+            <p class="page-year-big">${policy.year}</p>
+            <p class="page-date-sub">${dateText}</p>
+          </div>
+          <div class="illustration-box">
+            ${getIllustrationSvg(policy.icon, policy.color)}
+          </div>
+          <div class="left-page-footer">
+            <span>Mốc ${index + 1} / ${POLICIES.length}</span>
+            <span>Trang ${index * 2 + 1}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function createRightPageHtml(policy, index) {
+      return `
+        <div class="right-page-inner" style="--accent-color: ${policy.color}">
+          <div class="right-page-content">
+            <p class="doc-index">Văn bản chính sách ${index + 1}</p>
+            <h2 class="doc-title">${policy.title}</h2>
+            <p class="doc-keyword">${policy.keyword}</p>
+            <p class="doc-body">${policy.description}</p>
+          </div>
+          <div class="right-page-footer">
+            <a
+              class="source-link"
+              href="${policy.link}"
+              target="_blank"
+              rel="noopener noreferrer"
+              onclick="event.stopPropagation()"
+            >Văn bản gốc ↗</a>
+            <span class="page-num">Trang ${index * 2 + 2}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function createTocHtml() {
+      const items = POLICIES.map(
+        (p, idx) => `
+          <li>
+            <button type="button" class="toc-btn" data-goto="${idx + 1}">
+              <span class="toc-dot" style="background-color: ${p.color}" aria-hidden="true"></span>
+              <span class="toc-year">${p.year}</span>
+              <span class="toc-name">${p.title}</span>
+            </button>
+          </li>
+        `
+      ).join('');
+      return `
+        <div class="cover-frame" aria-hidden="true"></div>
+        <h2 class="back-cover-title">Tổng kết hành trình</h2>
+        <p class="back-cover-sub">Chọn một mốc để lật đến trang tương ứng</p>
+        <ul class="toc-list">${items}</ul>
+      `;
+    }
+
+    // Dựng 8 lá trang cho Desktop
+    for (let i = 0; i < TOTAL_SHEETS; i++) {
+      const sheet = document.createElement('div');
+      sheet.className = 'sheet';
+      sheet.dataset.index = String(i);
+
+      const front = document.createElement('div');
+      const back = document.createElement('div');
+
+      if (i === 0) {
+        // Lá 0: Mặt trước là bìa trước, mặt sau là trang trái của mốc 1
+        front.className = 'page-face page-front cover-face';
+        front.innerHTML = `
+          <div class="cover-frame" aria-hidden="true"></div>
+          <p class="cover-eyebrow">Hồ sơ chính sách Việt Nam</p>
+          <div class="cover-title-group">
+            <h1 class="cover-title">Hành trình chính sách dành cho người tự kỷ tại Việt Nam</h1>
+            <div class="cover-ornament" aria-hidden="true"></div>
+            <p class="cover-years">2010 – 2026</p>
+          </div>
+          <button type="button" class="open-book-btn" id="openBookBtn">Mở sách</button>
+        `;
+        back.className = 'page-face page-back';
+        back.innerHTML = createLeftPageHtml(POLICIES[0], 0);
+      } else if (i === TOTAL_SHEETS - 1) {
+        // Lá cuối (7): Mặt trước là trang phải của mốc 7, mặt sau là bìa sau (tóm tắt 7 mốc)
+        front.className = 'page-face page-front';
+        front.innerHTML = createRightPageHtml(POLICIES[POLICIES.length - 1], POLICIES.length - 1);
+        back.className = 'page-face page-back cover-back-face';
+        back.innerHTML = createTocHtml();
+      } else {
+        // Lá giữa (1..6): Mặt trước là trang phải của mốc i, mặt sau là trang trái của mốc i+1
+        front.className = 'page-face page-front';
+        front.innerHTML = createRightPageHtml(POLICIES[i - 1], i - 1);
+        back.className = 'page-face page-back';
+        back.innerHTML = createLeftPageHtml(POLICIES[i], i);
+      }
+
+      // Bấm vào trang để lật (trừ khi bấm vào link hoặc nút con)
+      front.addEventListener('click', (e) => {
+        if (e.target.closest('a, button')) return;
+        goToSpread(currentSpread + 1);
+      });
+
+      back.addEventListener('click', (e) => {
+        if (e.target.closest('a, button')) return;
+        goToSpread(currentSpread - 1);
+      });
+
+      sheet.appendChild(front);
+      sheet.appendChild(back);
+      bookEl.appendChild(sheet);
+      sheetEls.push(sheet);
+    }
+
+    // Nút "Mở sách" trên bìa trước
+    const openBookBtn = document.getElementById('openBookBtn');
+    if (openBookBtn) {
+      openBookBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        goToSpread(1);
+      });
+    }
+
+    // Các nút mục lục trên bìa sau
+    bookEl.addEventListener('click', (e) => {
+      const tocBtn = e.target.closest('.toc-btn');
+      if (tocBtn) {
+        e.stopPropagation();
+        const target = parseInt(tocBtn.dataset.goto, 10);
+        goToSpread(target);
+      }
+    });
+
+    // Dựng thẻ đánh dấu trang (Bookmark Tabs) bên cạnh phải
+    POLICIES.forEach((p, idx) => {
+      const tab = document.createElement('button');
+      tab.type = 'button';
+      tab.className = 'bookmark-tab';
+      tab.style.setProperty('--tab-color', p.color);
+      tab.textContent = p.year;
+      tab.setAttribute('aria-label', `Chuyển đến năm ${p.year}: ${p.title}`);
+      tab.addEventListener('click', () => goToSpread(idx + 1));
+      bookmarkTabsEl.appendChild(tab);
+    });
+    const tabEls = Array.from(bookmarkTabsEl.querySelectorAll('.bookmark-tab'));
+
+    // Cập nhật hiển thị Desktop + Mobile
+    function renderState() {
+      // 1. Trạng thái khung sách 3D
+      bookStage.classList.toggle('is-cover', currentSpread === 0);
+      bookStage.classList.toggle('is-open', currentSpread > 0 && currentSpread < TOTAL_SHEETS);
+      bookStage.classList.toggle('is-back', currentSpread === TOTAL_SHEETS);
+
+      sheetEls.forEach((sheet, i) => {
+        const isFlipped = i < currentSpread;
+        const wasFlipped = sheet.classList.contains('is-flipped');
+
+        if (isFlipped !== wasFlipped) {
+          sheet.classList.add('is-flipping');
+          setTimeout(() => sheet.classList.remove('is-flipping'), 820);
+        }
+
+        sheet.classList.toggle('is-flipped', isFlipped);
+
+        // Quản lý z-index động để các lá trang xếp chồng đúng thứ tự
+        if (isFlipped) {
+          sheet.style.zIndex = String(i + 1);
+        } else {
+          sheet.style.zIndex = String(TOTAL_SHEETS - i + 1);
+        }
+      });
+
+      // 2. Cập nhật bookmark active
+      tabEls.forEach((tab, idx) => {
+        tab.classList.toggle('is-active', currentSpread === idx + 1);
+      });
+
+      // 3. Cập nhật nút Trước / Tiếp và nhãn vị trí
+      btnPrev.disabled = currentSpread === 0;
+      btnNext.disabled = currentSpread === TOTAL_SHEETS;
+
+      if (currentSpread === 0) {
+        statusLabel.textContent = 'Bìa sách';
+      } else if (currentSpread === TOTAL_SHEETS) {
+        statusLabel.textContent = 'Bìa sau';
+      } else {
+        statusLabel.textContent = `Mốc ${currentSpread} / ${POLICIES.length}`;
+      }
+
+      // 4. Cập nhật phiên bản trang đơn trên Mobile
+      renderMobilePage();
+    }
+
+    function renderMobilePage() {
+      if (currentSpread === 0) {
+        mobilePageCard.className = 'mobile-page-card is-cover';
+        mobilePageCard.innerHTML = `
+          <div class="cover-frame" aria-hidden="true"></div>
+          <p class="cover-eyebrow">Hồ sơ chính sách Việt Nam</p>
+          <div class="cover-title-group" style="margin: 24px 0;">
+            <h1 class="cover-title" style="font-size: 25px;">Hành trình chính sách dành cho người tự kỷ tại Việt Nam</h1>
+            <div class="cover-ornament" aria-hidden="true"></div>
+            <p class="cover-years" style="font-size: 19px;">2010 – 2026</p>
+          </div>
+          <button type="button" class="open-book-btn" id="mobileOpenBtn">Mở sách</button>
+        `;
+        const mobOpen = document.getElementById('mobileOpenBtn');
+        if (mobOpen) mobOpen.addEventListener('click', () => goToSpread(1));
+      } else if (currentSpread === TOTAL_SHEETS) {
+        mobilePageCard.className = 'mobile-page-card is-back';
+        mobilePageCard.innerHTML = createTocHtml();
+        mobilePageCard.querySelectorAll('.toc-btn').forEach((btn) => {
+          btn.addEventListener('click', () => goToSpread(parseInt(btn.dataset.goto, 10)));
+        });
+      } else {
+        const p = POLICIES[currentSpread - 1];
+        const dateText = p.date ? `Ngày ban hành: ${p.date}` : 'Năm ban hành';
+        mobilePageCard.className = 'mobile-page-card';
+        mobilePageCard.style.setProperty('--accent-color', p.color);
+        mobilePageCard.innerHTML = `
+          <div>
+            <div class="mobile-year-row">
+              <p class="mobile-year">${p.year}</p>
+              <span class="category-pill">${p.category}</span>
+            </div>
+            <p class="mobile-date">${dateText}</p>
+            <div class="mobile-illustration">${getIllustrationSvg(p.icon, p.color)}</div>
+            <h2 class="doc-title" style="font-size: 21px; margin-bottom: 8px;">${p.title}</h2>
+            <p class="doc-keyword" style="font-size: 18px; margin-bottom: 12px;">${p.keyword}</p>
+            <p class="doc-body" style="font-size: 16px; margin-top: 0;">${p.description}</p>
+          </div>
+          <div class="right-page-footer" style="margin-top: 18px;">
+            <a
+              class="source-link"
+              href="${p.link}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Văn bản gốc ↗</a>
+            <span class="page-num">Trang ${currentSpread} / ${POLICIES.length}</span>
+          </div>
+        `;
+      }
+    }
+
+    function goToSpread(index) {
+      const clamped = Math.max(0, Math.min(TOTAL_SHEETS, index));
+      if (clamped === currentSpread) return;
+      currentSpread = clamped;
+      renderState();
+    }
+
+    btnPrev.addEventListener('click', () => goToSpread(currentSpread - 1));
+    btnNext.addEventListener('click', () => goToSpread(currentSpread + 1));
+
+    // Phím mũi tên trái / phải
+    document.addEventListener('keydown', (e) => {
+      const tag = document.activeElement ? document.activeElement.tagName : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        goToSpread(currentSpread + 1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goToSpread(currentSpread - 1);
+      }
+    });
+
+    // Vuốt trái / phải trên điện thoại
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    function handleSwipe() {
+      const diff = touchEndX - touchStartX;
+      if (Math.abs(diff) < 45) return;
+      if (diff < 0) goToSpread(currentSpread + 1);
+      else goToSpread(currentSpread - 1);
+    }
+
+    [bookStage, mobilePageCard].forEach((zone) => {
+      zone.addEventListener(
+        'touchstart',
+        (e) => {
+          touchStartX = e.changedTouches[0].screenX;
+        },
+        { passive: true }
+      );
+      zone.addEventListener(
+        'touchend',
+        (e) => {
+          touchEndX = e.changedTouches[0].screenX;
+          handleSwipe();
+        },
+        { passive: true }
+      );
+    });
+
+    // Khởi tạo
+    renderState();
+  </script>
+</body>
+</html>
