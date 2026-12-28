@@ -6,7 +6,7 @@
   <title>Hộp ký ức – Hành trình 20 năm của Hiếu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Lora:ital,wght@0,500;0,600;1,400&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-cream: #faf7f0;
@@ -20,7 +20,6 @@
       --box-flap-front: #ecd0b0;
       --box-flap-side: #dfb98f;
       --box-border: #7a583b;
-      --line-dash: #aab4bc;
       --ink: #222222;
       --text-body: #333333;
     }
@@ -29,48 +28,51 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      font-family: 'Be Vietnam Pro', sans-serif;
     }
 
     body {
-      font-family: 'Be Vietnam', sans-serif;
+      font-family: 'Be Vietnam Pro', sans-serif;
       background-color: var(--bg-cream);
       background-image: url('nền.png');
       background-size: cover;
       background-position: center;
-      background-repeat: repeat-y;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
       color: var(--ink);
       min-height: 100vh;
+      width: 100%;
       overflow-x: hidden;
     }
 
-    /* Khung dọc có 2 đường nét đứt hai bên */
+    /* Khung toàn màn hình, bỏ viền nét đứt 2 bên */
     .page-frame {
       position: relative;
-      max-width: 980px;
+      width: 100%;
+      max-width: 100%;
       min-height: 100vh;
-      margin: 0 auto;
-      padding: 36px 32px 72px;
-      border-left: 1.5px dashed var(--line-dash);
-      border-right: 1.5px dashed var(--line-dash);
+      margin: 0;
+      padding: 40px clamp(16px, 4vw, 64px) 72px;
+      border: none;
     }
 
-  /* ================= 1. MASCOT & KHUNG DẪN (chuẩn ảnh mẫu) ================= */
+    /* ================= 1. MASCOT & KHUNG DẪN ================= */
     .intro-area {
       position: relative;
       display: flex;
       align-items: center;
-      max-width: 900px;
-      margin: 0 auto 38px;
+      max-width: 1040px;
+      margin: 0 auto 42px;
       min-height: 280px;
     }
 
     .mascot-img-wrap {
       position: relative;
       z-index: 3;
-      width: 300px;         /* Chỉnh to/nhỏ mascot tại đây */
+      width: 300px;
       flex-shrink: 0;
-      margin-right: -110px; /* Kéo mascot đè sâu lên đầu trái của khung viền */
-      margin-left: -24px;   /* Đẩy nhẹ sang trái để chờm qua đường nét đứt như ảnh mẫu */
+      margin-right: -110px;
+      margin-left: -16px;
       pointer-events: none;
     }
 
@@ -84,10 +86,10 @@
       position: relative;
       z-index: 1;
       flex: 1;
-      background: transparent;              /* Trong suốt để lấy nền giấy bên ngoài */
-      border: 1.5px solid #222222;          /* Viền đen mảnh */
-      border-radius: 64px;                  /* Bo tròn sâu 2 đầu */
-      padding: 36px 48px 36px 132px;        /* Chừa khoảng trống bên trái cho mascot */
+      background: transparent;
+      border: 1.5px solid #222222;
+      border-radius: 64px;
+      padding: 36px 48px 36px 132px;
       font-size: 16.5px;
       font-weight: 500;
       line-height: 1.65;
@@ -105,19 +107,18 @@
     }
 
     .box-heading {
-      font-family: 'Baloo', sans-serif;
       font-size: clamp(32px, 5vw, 48px);
-      font-weight: 700;
+      font-weight: 800;
       color: var(--pink);
       text-shadow: 0 4px 0 rgba(255, 255, 255, 0.95), 0 6px 14px rgba(244, 134, 181, 0.35);
-      letter-spacing: 0.5px;
-      margin-bottom: 4px;
+      letter-spacing: 0.3px;
+      margin-bottom: 6px;
       text-align: center;
     }
 
     .box-subheading {
-      font-family: 'Playfair Display', serif;
       font-size: 17px;
+      font-weight: 500;
       color: var(--teal);
       margin-bottom: 50px;
       text-align: center;
@@ -129,12 +130,11 @@
       width: 100%;
       max-width: 560px;
       height: 360px;
-      cursor: default;
+      cursor: pointer;
       margin-top: 46px;
       perspective: 1400px;
     }
 
-    /* Lòng hộp chính ở giữa */
     .box-shell {
       position: relative;
       width: 100%;
@@ -147,7 +147,6 @@
       z-index: 5;
     }
 
-    /* --- 4 CÁNH HỘP MỞ RA 4 PHÍA VÀ GẬP XUỐNG --- */
     .flap {
       position: absolute;
       background: var(--box-flap-front);
@@ -156,7 +155,6 @@
       z-index: 20;
     }
 
-    /* Trạng thái ĐÓNG: 2 cánh trái/phải khép kín ở giữa che lòng hộp */
     .flap-left {
       top: 0;
       left: 0;
@@ -175,7 +173,6 @@
       background: linear-gradient(225deg, #f2d8bb 0%, #e5c097 100%);
     }
 
-    /* Cánh trên & dưới ẩn bên trong khi đóng, bung ra 2 phía khi mở */
     .flap-top {
       left: 0;
       top: -64px;
@@ -202,7 +199,6 @@
       z-index: 4;
     }
 
-    /* Cánh trái & phải khi mở bung ra ngoài giống hình vẽ tay */
     .memory-box-scene.is-open {
       cursor: default;
     }
@@ -239,7 +235,6 @@
       pointer-events: none;
     }
 
-    /* Nhãn "Hộp ký ức" màu hồng nằm trên mặt hộp đóng */
     .box-cover-label {
       position: absolute;
       inset: 0;
@@ -262,9 +257,8 @@
     }
 
     .cover-pill .title {
-      font-family: 'Baloo', sans-serif;
       font-size: 32px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--pink);
       line-height: 1.15;
     }
@@ -281,7 +275,7 @@
       transform: scale(0.92);
     }
 
-    /* ================= 3. 5 MÓN ĐỒ KÍN HỘP NHƯ HÌNH VẼ TAY ================= */
+    /* ================= 3. 5 MÓN ĐỒ TRONG HỘP ================= */
     .items-wrap {
       position: relative;
       width: 100%;
@@ -324,49 +318,12 @@
       pointer-events: auto;
     }
 
-   /* 5 món đồ dàn đều thoáng mắt, không chồng đè lên nhau */
-    .item-27 { /* Trái trên - Máy trợ thính */
-      width: 195px;
-      height: 195px;
-      left: 3%;
-      top: 0%;
-      z-index: 2;
-      transition-delay: 0.12s;
-    }
-    .item-28 { /* Trái dưới - Sách bách khoa */
-      width: 205px;
-      height: 205px;
-      left: 6%;
-      bottom: -4%;
-      z-index: 4;
-      transition-delay: 0.18s;
-    }
-    .item-29 { /* Giữa - Giấy vẽ */
-      width: 200px;
-      height: 200px;
-      left: 33%;
-      top: 22%;
-      z-index: 3;
-      transition-delay: 0.24s;
-    }
-    .item-30 { /* Phải dưới - Băng urgo */
-      width: 195px;
-      height: 195px;
-      right: 4%;
-      bottom: 10%;
-      z-index: 5;
-      transition-delay: 0.3s;
-    }
-    .item-31 { /* Phải trên - Chìa khóa */
-      width: 185px;
-      height: 185px;
-      right: 3%;
-      top: 0%;
-      z-index: 1;
-      transition-delay: 0.36s;
-    }
+    .item-27 { width: 195px; height: 195px; left: 3%; top: 0%; z-index: 2; transition-delay: 0.12s; }
+    .item-28 { width: 205px; height: 205px; left: 6%; bottom: -4%; z-index: 4; transition-delay: 0.18s; }
+    .item-29 { width: 200px; height: 200px; left: 33%; top: 22%; z-index: 3; transition-delay: 0.24s; }
+    .item-30 { width: 195px; height: 195px; right: 4%; bottom: 10%; z-index: 5; transition-delay: 0.3s; }
+    .item-31 { width: 185px; height: 185px; right: 3%; top: 0%; z-index: 1; transition-delay: 0.36s; }
 
-    /* CHỈ HIỆN TÊN KHI HOVER */
     .item-label {
       position: absolute;
       top: 50%;
@@ -407,7 +364,6 @@
       transform: translate(-50%, -50%) scale(1);
     }
 
-    /* Nút đóng hộp lại */
     .reset-btn {
       position: relative;
       z-index: 30;
@@ -415,7 +371,6 @@
       background: #fff;
       border: 1.5px solid var(--teal);
       color: var(--teal);
-      font-family: 'Baloo', sans-serif;
       font-size: 13.5px;
       font-weight: 700;
       padding: 8px 20px;
@@ -521,15 +476,13 @@
     }
 
     .modal-title {
-      font-family: 'Baloo', sans-serif;
       font-size: 28px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--ink);
       line-height: 1.2;
     }
 
     .modal-subtitle {
-      font-family: 'Playfair Display', serif;
       font-size: 16px;
       font-weight: 600;
       color: var(--teal);
@@ -571,6 +524,27 @@
       text-align: justify;
     }
 
+    @media (max-width: 768px) {
+      .intro-area {
+        flex-direction: column;
+        text-align: center;
+      }
+      .mascot-img-wrap {
+        width: 200px;
+        margin: 0 0 -30px 0;
+      }
+      .intro-bubble {
+        padding: 40px 24px 28px;
+        border-radius: 36px;
+      }
+      .modal-body {
+        flex-direction: column;
+      }
+      .modal-photo-blob {
+        width: 100%;
+        height: 200px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -592,11 +566,9 @@
       <p class="box-subheading">Hành trình 20 năm của Hiếu</p>
 
       <div class="memory-box-scene" id="memoryBox" role="button" tabindex="0" aria-label="Mở hộp ký ức">
-        <!-- Cánh trên & dưới -->
         <div class="flap flap-top"></div>
         <div class="flap flap-bottom"></div>
 
-        <!-- Lòng hộp chính -->
         <div class="box-shell">
           <div class="items-wrap">
             <div class="memory-item item-27" data-id="may-tro-thinh" tabindex="0">
@@ -625,11 +597,9 @@
             </div>
           </div>
 
-          <!-- 2 cánh trái/phải che mặt hộp lúc đóng, mở bung sang 2 bên -->
           <div class="flap flap-left"></div>
           <div class="flap flap-right"></div>
 
-          <!-- Nhãn màu hồng trên hộp đóng -->
           <div class="box-cover-label">
             <div class="cover-pill">
               <div class="title">Hộp ký ức</div>
