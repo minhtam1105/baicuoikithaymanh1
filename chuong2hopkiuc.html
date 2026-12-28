@@ -4,18 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chiếc Hộp Kí Ức</title>
-  <!-- Font chữ tiếng Việt bo tròn, thân thiện -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     /* =========================================
-       BẢNG MÀU TỪ ẢNH 1 (DỄ CHỈNH SỬA TẠI ĐÂY)
+       BẢNG MÀU TỪ ẢNH 1
        ========================================= */
     :root {
       --pink: #ED83B0;      /* Hồng - Nhân vật */
-      --teal: #258FA3;      /* Xanh teal - Chính sách / Active */
+      --teal: #258FA3;      /* Xanh teal - Chính sách / Nhấn */
       --cream: #F8F4EC;     /* Kem - Nền chính */
       --soft-blue: #DCE8E5; /* Xanh nhạt - Khối phụ */
       --charcoal: #303C42;  /* Than - Nội dung & viền */
@@ -33,7 +32,7 @@
       background-color: var(--cream);
       color: var(--charcoal);
       line-height: 1.65;
-      padding: 24px 16px;
+      padding: 24px 16px 40px;
     }
 
     .memory-wrapper {
@@ -41,7 +40,7 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 24px;
     }
 
     /* =========================================
@@ -54,7 +53,7 @@
     }
 
     .mascot-box {
-      flex: 0 0 180px;
+      flex: 0 0 165px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -62,40 +61,76 @@
     }
 
     .mascot-box img {
-      width: 160px;
-      height: 160px;
+      width: 145px;
+      height: 145px;
       object-fit: contain;
       filter: drop-shadow(0 6px 12px rgba(48, 60, 66, 0.12));
       transition: transform 0.3s ease;
     }
 
     .mascot-box img:hover {
-      transform: rotate(-4deg) scale(1.04);
+      transform: rotate(-4deg) scale(1.05);
     }
 
     .mascot-label {
       margin-top: 6px;
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 1rem;
       color: var(--charcoal);
-      letter-spacing: 0.3px;
     }
 
     .intro-bubble {
       flex: 1;
       background: var(--white);
       border: 2.5px solid var(--charcoal);
-      border-radius: 36px;
-      padding: 24px 30px;
-      font-size: 0.98rem;
-      color: var(--charcoal);
+      border-radius: 34px;
+      padding: 22px 28px;
+      font-size: 0.96rem;
       box-shadow: 0 6px 0 var(--soft-blue);
     }
 
     /* =========================================
-       2. HÀNG 5 CHIẾC HỘP KÍ ỨC
+       2. CHIẾC HỘP KÍ ỨC (CHỨA 5 ĐỒ VẬT BÊN TRONG)
        ========================================= */
-    .items-grid {
+    .memory-box-outer {
+      position: relative;
+      background: var(--soft-blue);
+      border: 3px solid var(--charcoal);
+      border-radius: 32px;
+      padding: 20px 22px 24px;
+      box-shadow: 0 10px 0 var(--charcoal);
+    }
+
+    .box-lid-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding: 0 6px;
+    }
+
+    .box-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--charcoal);
+      background: var(--white);
+      border: 2px solid var(--charcoal);
+      padding: 4px 16px;
+      border-radius: 999px;
+    }
+
+    .box-hint {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--teal);
+    }
+
+    /* Lòng hộp chứa 5 đồ vật */
+    .memory-box-inner {
+      background: var(--cream);
+      border: 2.5px dashed var(--charcoal);
+      border-radius: 22px;
+      padding: 20px 16px;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 14px;
@@ -104,13 +139,12 @@
     .memory-tab {
       background: var(--white);
       border: 2.5px solid var(--charcoal);
-      border-radius: 28px;
+      border-radius: 24px;
       padding: 14px 10px 12px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
       gap: 8px;
       text-align: center;
       transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
@@ -119,7 +153,7 @@
     }
 
     .memory-tab:hover {
-      transform: translateY(-4px);
+      transform: translateY(-5px);
       background-color: var(--soft-blue);
       box-shadow: 0 6px 0 var(--charcoal);
     }
@@ -127,12 +161,10 @@
     .memory-tab.active {
       background-color: var(--pink);
       color: var(--white);
-      border-color: var(--charcoal);
       box-shadow: 0 6px 0 var(--charcoal);
-      transform: translateY(-4px);
+      transform: translateY(-5px);
     }
 
-    /* Đổi màu nền xen kẽ khi active cho sinh động (tùy chọn) */
     .memory-tab[data-theme="teal"].active {
       background-color: var(--teal);
       color: var(--white);
@@ -157,38 +189,76 @@
     }
 
     .tab-title {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       line-height: 1.3;
     }
 
     /* =========================================
-       3. BOX THÔNG TIN CHI TIẾT
+       3. BOX THÔNG TIN CHI TIẾT (ẨN BAN ĐẦU)
        ========================================= */
     .detail-box {
+      display: none; /* Ẩn mặc định, chỉ hiện khi click vào đồ vật */
+      position: relative;
       background: var(--white);
       border: 2.5px solid var(--charcoal);
-      border-radius: 36px;
+      border-radius: 34px;
       padding: 28px 34px;
       box-shadow: 0 8px 0 var(--soft-blue);
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      animation: popUp 0.3s ease forwards;
     }
 
-    .detail-box.switching {
-      opacity: 0;
-      transform: translateY(8px);
+    .detail-box.open {
+      display: block;
+    }
+
+    @keyframes popUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--charcoal);
+      background: var(--cream);
+      color: var(--charcoal);
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .close-btn:hover {
+      background: var(--pink);
+      color: var(--white);
+      transform: rotate(90deg);
     }
 
     .detail-header {
       display: flex;
       align-items: center;
       gap: 20px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
+      padding-right: 40px;
     }
 
     .detail-icon-circle {
-      flex: 0 0 86px;
-      height: 86px;
+      flex: 0 0 84px;
+      height: 84px;
       border: 2.5px solid var(--charcoal);
       border-radius: 50%;
       background: var(--soft-blue);
@@ -205,7 +275,7 @@
     }
 
     .detail-titles h2 {
-      font-size: 1.65rem;
+      font-size: 1.6rem;
       font-weight: 800;
       color: var(--charcoal);
       line-height: 1.25;
@@ -213,7 +283,7 @@
     }
 
     .detail-titles .subtitle {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 600;
       color: var(--teal);
     }
@@ -225,7 +295,6 @@
       align-items: center;
     }
 
-    /* Khung ảnh bo cong mềm (dạng blob giống ảnh 2) */
     .detail-photo-wrap {
       width: 100%;
       aspect-ratio: 4 / 3.4;
@@ -257,12 +326,17 @@
         text-align: center;
       }
 
-      .items-grid {
+      .box-lid-label {
+        flex-direction: column;
+        gap: 6px;
+        text-align: center;
+      }
+
+      .memory-box-inner {
         grid-template-columns: repeat(2, 1fr);
       }
 
-      /* Căn giữa thẻ thứ 5 trên màn hình nhỏ */
-      .items-grid .memory-tab:last-child {
+      .memory-box-inner .memory-tab:last-child {
         grid-column: span 2;
         max-width: 60%;
         justify-self: center;
@@ -270,8 +344,8 @@
       }
 
       .detail-box {
-        padding: 22px 20px;
-        border-radius: 28px;
+        padding: 24px 20px;
+        border-radius: 26px;
       }
 
       .detail-body {
@@ -289,24 +363,36 @@
          ===================================== -->
     <div class="intro-section">
       <div class="mascot-box">
+        <!-- ★ THAY MASCOT CỦA BẠN TẠI ĐÂY -->
+        <img id="mascot-img"
+             src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><circle cx='60' cy='60' r='50' fill='%23DCE8E5' stroke='%23303C42' stroke-width='4'/><circle cx='44' cy='52' r='5' fill='%23303C42'/><circle cx='76' cy='52' r='5' fill='%23303C42'/><circle cx='35' cy='64' r='6' fill='%23ED83B0' opacity='0.7'/><circle cx='85' cy='64' r='6' fill='%23ED83B0' opacity='0.7'/><path d='M48 68 Q60 80 72 68' fill='none' stroke='%23303C42' stroke-width='4' stroke-linecap='round'/></svg>"
+             alt="Mascot minh họa" />
         <span class="mascot-label">Mascot</span>
       </div>
 
       <div class="intro-bubble">
         <!-- ★ THAY ĐOẠN VĂN GIỚI THIỆU TẠI ĐÂY -->
-        Một chiếc máy trợ thính, cuốn bách khoa toàn thư bệnh trẻ em, tập giấy vẽ, miếng băng urgo và chiếc chìa khóa. Mỗi đồ vật lưu giữ một chặng đường trưởng thành của Hiếu, cũng là dấu mốc của những năm tháng gia đình phải dành thời gian, công sức để tìm kiếm sự hỗ trợ phù hợp. Hãy mở hộp ký ức và chọn từng đồ vật để khám phá câu chuyện.
+        Một chiếc máy trợ thính, cuốn bách khoa toàn thư bệnh trẻ em, tập giấy vẽ, miếng băng urgo và chiếc chìa khóa. Mỗi đồ vật lưu giữ một chặng đường trưởng thành của Hiếu, cũng là dấu mốc của những năm tháng gia đình phải dành thời gian, công sức để tìm kiếm sự hỗ trợ phù hợp. Hãy ấn vào từng đồ vật trong chiếc hộp kí ức để khám phá câu chuyện.
       </div>
     </div>
 
     <!-- =====================================
-         PHẦN 2: 5 KHUNG ĐỒ VẬT (Tự động render từ JS bên dưới)
+         PHẦN 2: CHIẾC HỘP KÍ ỨC (5 ĐỒ VẬT BÊN TRONG)
          ===================================== -->
-    <div class="items-grid" id="items-grid"></div>
+    <div class="memory-box-outer">
+      <div class="box-lid-label">
+        <span class="box-title">Chiếc hộp kí ức</span>
+        <span class="box-hint">✦ Ấn vào từng đồ vật để mở xem</span>
+      </div>
+      <div class="memory-box-inner" id="items-grid"></div>
+    </div>
 
     <!-- =====================================
-         PHẦN 3: BOX THÔNG TIN CHI TIẾT
+         PHẦN 3: BOX THÔNG TIN CHI TIẾT (ẨN CHO ĐẾN KHI CLICK)
          ===================================== -->
     <div class="detail-box" id="detail-box">
+      <button type="button" class="close-btn" id="close-btn" title="Đóng">×</button>
+
       <div class="detail-header">
         <div class="detail-icon-circle">
           <img id="detail-icon" src="" alt="" />
@@ -328,3 +414,156 @@
   </div>
 
   <script>
+    /* =====================================================================
+       ★ KHU VỰC DỄ THAY NỘI DUNG (5 ĐỒ VẬT TRONG CHIẾC HỘP KÍ ỨC)
+       ===================================================================== */
+    const memories = [
+      /* 1. MÁY TRỢ THÍNH */
+      {
+        id: 'may-tro-thinh',
+        theme: 'pink',
+        title: 'Máy trợ thính',
+        subtitle: 'Những lần thăm khám không có lời giải',
+        // ★ THAY LINK ẢNH ICON MÁY TRỢ THÍNH
+        icon: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M35 28 C18 28 18 68 35 68 C42 68 42 56 38 48 C35 42 35 34 40 30' fill='none' stroke='%23303C42' stroke-width='5' stroke-linecap='round'/><circle cx='35' cy='68' r='8' fill='%23ED83B0' stroke='%23303C42' stroke-width='3'/><path d='M65 28 C82 28 82 68 65 68 C58 68 58 56 62 48 C65 42 65 34 60 30' fill='none' stroke='%23303C42' stroke-width='5' stroke-linecap='round'/><circle cx='65' cy='68' r='8' fill='%23ED83B0' stroke='%23303C42' stroke-width='3'/></svg>",
+        // ★ THAY LINK ẢNH KÍ ỨC 1
+        photo: "https://placehold.co/600x500/DCE8E5/303C42?text=Anh+ky+uc+1%0A(May+tro+thinh)",
+        // ★ THAY NỘI DUNG MÔ TẢ 1
+        description: "Từ khi Hiếu khoảng sáu tháng tuổi, mẹ Mai Anh nhận thấy con ít chú ý đến mẹ, không bắt chước và chậm phát triển ngôn ngữ. Gia đình nhiều lần đưa con đi khám nhưng chưa tìm được nguyên nhân. Gần hai tuổi, Hiếu từng được kết luận khiếm thính bẩm sinh. Cha mẹ mua máy trợ thính và mời giáo viên hỗ trợ trẻ khiếm thính về nhà. Tuy nhiên, anh khó chịu khi đeo máy và vẫn phản ứng với những âm thanh quen thuộc. Chiếc máy trợ thính đánh dấu một chặng đường tìm kiếm câu trả lời đầy hoang mang của gia đình."
+      },
+
+      /* 2. BÁCH KHOA TOÀN THƯ BỆNH TRẺ EM */
+      {
+        id: 'bach-khoa',
+        theme: 'teal',
+        title: 'Bách khoa toàn thư bệnh trẻ em',
+        subtitle: '[Điền chú thích ngắn cho mục 2]',
+        // ★ THAY LINK ẢNH ICON CUỐN SÁCH
+        icon: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='22' y='16' width='56' height='68' rx='6' fill='%23ED83B0' stroke='%23303C42' stroke-width='4'/><line x1='34' y1='16' x2='34' y2='84' stroke='%23303C42' stroke-width='4'/><rect x='42' y='32' width='26' height='8' rx='3' fill='%23F8F4EC'/></svg>",
+        // ★ THAY LINK ẢNH KÍ ỨC 2
+        photo: "https://placehold.co/600x500/DCE8E5/303C42?text=Anh+ky+uc+2%0A(Bach+khoa+toan+thu)",
+        // ★ THAY NỘI DUNG MÔ TẢ 2
+        description: "[Điền nội dung mô tả câu chuyện gắn với cuốn bách khoa toàn thư bệnh trẻ em tại đây...]"
+      },
+
+      /* 3. GIẤY VẼ */
+      {
+        id: 'giay-ve',
+        theme: 'pink',
+        title: 'Giấy vẽ',
+        subtitle: '[Điền chú thích ngắn cho mục 3]',
+        // ★ THAY LINK ẢNH ICON GIẤY VẼ
+        icon: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='24' y='18' width='52' height='64' rx='4' fill='%23FFFFFF' stroke='%23303C42' stroke-width='4'/><circle cx='46' cy='46' r='10' fill='%23ED83B0'/><path d='M32 68 L50 52 L68 68 Z' fill='%23258FA3'/></svg>",
+        // ★ THAY LINK ẢNH KÍ ỨC 3
+        photo: "https://placehold.co/600x500/DCE8E5/303C42?text=Anh+ky+uc+3%0A(Giay+ve)",
+        // ★ THAY NỘI DUNG MÔ TẢ 3
+        description: "[Điền nội dung mô tả câu chuyện gắn với giấy vẽ tại đây...]"
+      },
+
+      /* 4. BĂNG URGO */
+      {
+        id: 'bang-urgo',
+        theme: 'teal',
+        title: 'Băng urgo',
+        subtitle: '[Điền chú thích ngắn cho mục 4]',
+        // ★ THAY LINK ẢNH ICON BĂNG URGO
+        icon: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g transform='rotate(-45 50 50)'><rect x='16' y='36' width='68' height='28' rx='12' fill='%23DCE8E5' stroke='%23303C42' stroke-width='4'/><rect x='38' y='36' width='24' height='28' fill='%23F8F4EC' stroke='%23303C42' stroke-width='3'/></g></svg>",
+        // ★ THAY LINK ẢNH KÍ ỨC 4
+        photo: "https://placehold.co/600x500/DCE8E5/303C42?text=Anh+ky+uc+4%0A(Bang+urgo)",
+        // ★ THAY NỘI DUNG MÔ TẢ 4
+        description: "[Điền nội dung mô tả câu chuyện gắn với băng urgo tại đây...]"
+      },
+
+      /* 5. CHÌA KHÓA */
+      {
+        id: 'chia-khoa',
+        theme: 'pink',
+        title: 'Chìa khóa',
+        subtitle: '[Điền chú thích ngắn cho mục 5]',
+        // ★ THAY LINK ẢNH ICON CHÌA KHÓA
+        icon: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='34' cy='50' r='16' fill='%23ED83B0' stroke='%23303C42' stroke-width='4'/><circle cx='30' cy='50' r='5' fill='%23F8F4EC'/><path d='M50 50 L82 50 M70 50 L70 62 M80 50 L80 60' stroke='%23303C42' stroke-width='5' stroke-linecap='round'/></svg>",
+        // ★ THAY LINK ẢNH KÍ ỨC 5
+        photo: "https://placehold.co/600x500/DCE8E5/303C42?text=Anh+ky+uc+5%0A(Chia+khoa)",
+        // ★ THAY NỘI DUNG MÔ TẢ 5
+        description: "[Điền nội dung mô tả câu chuyện gắn với chiếc chìa khóa tại đây...]"
+      }
+    ];
+
+    /* =====================================================================
+       LOGIC TƯƠNG TÁC (ẨN BAN ĐẦU, ẤN ĐỒ VẬT MỚI HIỆN)
+       ===================================================================== */
+    const gridEl = document.getElementById('items-grid');
+    const detailBoxEl = document.getElementById('detail-box');
+    const closeBtnEl = document.getElementById('close-btn');
+    const detailIconEl = document.getElementById('detail-icon');
+    const detailTitleEl = document.getElementById('detail-title');
+    const detailSubtitleEl = document.getElementById('detail-subtitle');
+    const detailPhotoEl = document.getElementById('detail-photo');
+    const detailDescEl = document.getElementById('detail-description');
+
+    let currentIndex = -1; // -1 = chưa chọn đồ vật nào (đang ẩn box thông tin)
+
+    function renderTabs() {
+      gridEl.innerHTML = '';
+      memories.forEach((item, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'memory-tab';
+        btn.setAttribute('data-theme', item.theme);
+        btn.setAttribute('type', 'button');
+        btn.innerHTML = `
+          <div class="tab-icon-wrap">
+            <img src="${item.icon}" alt="${item.title}">
+          </div>
+          <span class="tab-title">${item.title}</span>
+        `;
+        btn.addEventListener('click', () => toggleMemory(index));
+        gridEl.appendChild(btn);
+      });
+    }
+
+    function updateDetail(index) {
+      const item = memories[index];
+      detailIconEl.src = item.icon;
+      detailIconEl.alt = item.title;
+      detailTitleEl.textContent = item.title;
+      detailSubtitleEl.textContent = item.subtitle;
+      detailPhotoEl.src = item.photo;
+      detailPhotoEl.alt = item.title;
+      detailDescEl.textContent = item.description;
+    }
+
+    function closeDetail() {
+      currentIndex = -1;
+      detailBoxEl.classList.remove('open');
+      document.querySelectorAll('.memory-tab').forEach(btn => btn.classList.remove('active'));
+    }
+
+    function toggleMemory(index) {
+      // Nếu ấn lại đúng đồ vật đang mở -> đóng lại
+      if (index === currentIndex) {
+        closeDetail();
+        return;
+      }
+
+      currentIndex = index;
+      document.querySelectorAll('.memory-tab').forEach((btn, i) => {
+        btn.classList.toggle('active', i === index);
+      });
+
+      // Reset animation mỗi lần chuyển đồ vật
+      detailBoxEl.classList.remove('open');
+      void detailBoxEl.offsetWidth; // trigger reflow
+      updateDetail(index);
+      detailBoxEl.classList.add('open');
+
+      // Cuộn mượt xuống box thông tin (hữu ích trên màn hình nhỏ / nhúng Wix)
+      detailBoxEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    closeBtnEl.addEventListener('click', closeDetail);
+
+    // Khởi tạo: chỉ hiện chiếc hộp kí ức với 5 đồ vật bên trong
+    renderTabs();
+  </script>
+</body>
+</html>
