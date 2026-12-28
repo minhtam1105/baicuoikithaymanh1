@@ -6,19 +6,26 @@
   <title>Chiếc Hộp Kí Ức</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
 
   <style>
     /* =========================================
-       BẢNG MÀU CHÍNH
+       BẢNG MÀU ĐỒNG BỘ PHONG CÁCH ẢNH 1
        ========================================= */
     :root {
       --pink: #ED83B0;      /* Hồng - Nhân vật */
       --teal: #258FA3;      /* Xanh teal - Chính sách / Nhấn */
-      --cream: #F8F4EC;     /* Kem - Nền chính */
-      --soft-blue: #DCE8E5; /* Xanh nhạt - Khối phụ */
+      --cream: #F8F4EC;     /* Kem - Nền giấy chính */
+      --soft-blue: #DCE8E5; /* Xanh nhạt - Khối phụ / loang màu nước */
       --charcoal: #303C42;  /* Than - Nội dung & viền */
       --white: #FFFFFF;
+
+      /* Màu thẻ đồ vật đặt trong hộp (lấy từ tông pastel hài hòa) */
+      --card-1: #F2D8A7;
+      --card-2: #B9D4CE;
+      --card-3: #EDB4CA;
+      --card-4: #C3C8E0;
+      --card-5: #E6BE9A;
     }
 
     * {
@@ -29,19 +36,32 @@
 
     body {
       font-family: 'Be Vietnam Pro', sans-serif;
-      background-color: var(--cream);
       color: var(--charcoal);
       line-height: 1.65;
-      padding: 24px 16px 40px;
+      min-height: 100vh;
+      /* Nền giấy kem pha loang màu nước xanh nhạt giống ảnh 1 */
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(169, 206, 214, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(237, 131, 176, 0.14) 0%, transparent 40%),
+        radial-gradient(rgba(48, 60, 66, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 18px 18px;
+      padding: 24px 16px 48px;
     }
 
     body.modal-open {
-      overflow: hidden; /* Khóa cuộn nền khi đang mở popup */
+      overflow: hidden;
     }
 
-    .memory-wrapper {
+    /* Khung viền nét đứt mảnh giống bố cục bìa ảnh 1 */
+    .editorial-frame {
       max-width: 960px;
       margin: 0 auto;
+      border: 1.5px dashed rgba(48, 60, 66, 0.35);
+      border-radius: 24px;
+      padding: 28px 28px 36px;
+      background: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(2px);
       display: flex;
       flex-direction: column;
       gap: 24px;
@@ -53,11 +73,11 @@
     .intro-section {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
     }
 
     .mascot-box {
-      flex: 0 0 165px;
+      flex: 0 0 135px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -65,124 +85,144 @@
     }
 
     .mascot-box img {
-      width: 145px;
-      height: 145px;
+      width: 120px;
+      height: 120px;
       object-fit: contain;
-      filter: drop-shadow(0 6px 12px rgba(48, 60, 66, 0.12));
+      filter: drop-shadow(0 6px 10px rgba(48, 60, 66, 0.1));
       transition: transform 0.3s ease;
     }
 
     .mascot-box img:hover {
-      transform: rotate(-4deg) scale(1.05);
+      transform: rotate(-5deg) scale(1.06);
     }
 
     .mascot-label {
-      margin-top: 6px;
+      margin-top: 4px;
       font-weight: 800;
-      font-size: 1rem;
-      color: var(--charcoal);
+      font-size: 0.92rem;
+      color: var(--teal);
     }
 
     .intro-bubble {
       flex: 1;
-      background: var(--white);
-      border: 2.5px solid var(--charcoal);
-      border-radius: 34px;
-      padding: 22px 28px;
-      font-size: 0.96rem;
-      box-shadow: 0 6px 0 var(--soft-blue);
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid var(--charcoal);
+      border-radius: 26px;
+      padding: 18px 24px;
+      font-size: 0.95rem;
+      box-shadow: 0 5px 0 var(--soft-blue);
     }
 
     /* =========================================
-       2. CHIẾC HỘP KÍ ỨC (CHỨA 5 ĐỒ VẬT BÊN TRONG)
+       2. TIÊU ĐỀ & CHIẾC HỘP KÝ ỨC 3D (PHONG CÁCH ẢNH 2)
        ========================================= */
-    .memory-box-outer {
-      position: relative;
-      background: var(--soft-blue);
-      border: 3px solid var(--charcoal);
-      border-radius: 32px;
-      padding: 20px 22px 24px;
-      box-shadow: 0 10px 0 var(--charcoal);
+    .box-stage-header {
+      text-align: center;
+      margin-top: 4px;
     }
 
-    .box-lid-label {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-      padding: 0 6px;
-    }
-
-    .box-title {
+    .box-stage-header h1 {
+      font-size: 1.75rem;
       font-weight: 800;
-      font-size: 1.05rem;
+      letter-spacing: 0.8px;
+      color: var(--teal);
+      text-transform: uppercase;
+    }
+
+    .box-stage-header p {
+      font-size: 0.96rem;
       color: var(--charcoal);
+      opacity: 0.85;
+      margin-top: 4px;
+    }
+
+    .box-stage-header .hint-pill {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--pink);
       background: var(--white);
-      border: 2px solid var(--charcoal);
-      padding: 4px 16px;
+      border: 1.5px solid var(--pink);
+      padding: 2px 14px;
       border-radius: 999px;
     }
 
-    .box-hint {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--teal);
+    /* Sân khấu chứa hộp 3D */
+    .box-scene {
+      position: relative;
+      width: 100%;
+      max-width: 780px;
+      height: 410px;
+      margin: 0 auto;
     }
 
-    .memory-box-inner {
-      background: var(--cream);
-      border: 2.5px dashed var(--charcoal);
-      border-radius: 22px;
-      padding: 20px 16px;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 14px;
+    /* SVG vẽ chiếc hộp mở nắp 3D theo bố cục ảnh 2 nhưng đổi tông hài hòa màu nước */
+    .box-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      filter: drop-shadow(0 14px 24px rgba(48, 60, 66, 0.14));
+    }
+
+    /* Lớp chứa 5 đồ vật đặt lộn xộn bên trong lòng hộp */
+    .items-scattered {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
     }
 
     .memory-tab {
-      background: var(--white);
-      border: 2.5px solid var(--charcoal);
-      border-radius: 24px;
-      padding: 14px 10px 12px;
+      position: absolute;
+      width: 112px;
+      height: 112px;
+      border-radius: 22px;
+      border: 2.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 14px 16px rgba(48, 60, 66, 0.28);
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
-      text-align: center;
-      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 6px;
       font-family: inherit;
       color: var(--charcoal);
+      text-align: center;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, z-index 0s;
+      transform: rotate(var(--tilt, 0deg));
     }
 
     .memory-tab:hover {
-      transform: translateY(-5px);
-      background-color: var(--soft-blue);
-      box-shadow: 0 6px 0 var(--charcoal);
+      transform: translateY(-14px) rotate(0deg) scale(1.08);
+      box-shadow: 0 22px 26px rgba(48, 60, 66, 0.32);
+      z-index: 10;
     }
 
     .memory-tab.active {
-      background-color: var(--pink);
-      color: var(--white);
-      box-shadow: 0 6px 0 var(--charcoal);
-      transform: translateY(-5px);
+      outline: 3px solid var(--teal);
+      outline-offset: 3px;
+      z-index: 11;
     }
 
-    .memory-tab[data-theme="teal"].active {
-      background-color: var(--teal);
-      color: var(--white);
+    /* Số thứ tự nhỏ góc trên giống ảnh 2 */
+    .tab-num {
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      opacity: 0.55;
     }
 
     .tab-icon-wrap {
-      width: 68px;
-      height: 68px;
+      width: 54px;
+      height: 54px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: var(--cream);
-      border-radius: 50%;
-      padding: 8px;
-      border: 2px solid var(--charcoal);
     }
 
     .tab-icon-wrap img {
@@ -192,51 +232,84 @@
     }
 
     .tab-title {
-      font-size: 0.84rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      line-height: 1.3;
+      line-height: 1.2;
+      color: var(--charcoal);
+    }
+
+    /* Vị trí lộn xộn & góc nghiêng cho 5 đồ vật (y hệt bố cục ảnh 2) */
+    .memory-tab[data-pos="0"] {
+      left: 11%;
+      top: 38%;
+      --tilt: -11deg;
+      background: var(--card-1);
+    }
+    .memory-tab[data-pos="1"] {
+      left: 27%;
+      top: 49%;
+      --tilt: 8deg;
+      background: var(--card-2);
+    }
+    .memory-tab[data-pos="2"] {
+      left: 43%;
+      top: 33%;
+      --tilt: -3deg;
+      background: var(--card-3);
+    }
+    .memory-tab[data-pos="3"] {
+      left: 59%;
+      top: 47%;
+      --tilt: 10deg;
+      background: var(--card-4);
+    }
+    .memory-tab[data-pos="4"] {
+      left: 74%;
+      top: 36%;
+      --tilt: -9deg;
+      background: var(--card-5);
     }
 
     /* =========================================
-       3. POPUP OVERLAY (HIỆN NỔI LÊN TRÊN NHƯ ẢNH MẪU)
+       3. POPUP OVERLAY (ĐÈ NỔI TOÀN MÀN HÌNH)
        ========================================= */
- .detail-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: rgba(48, 60, 66, 0.72);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  display: none; /* Ẩn mặc định */
-  align-items: center;
-  justify-content: center;
-  padding: 20px 16px;
-  z-index: 99999;
-}
+    .detail-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(48, 60, 66, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      z-index: 99999;
+    }
 
-.detail-overlay.open {
-  display: flex; /* Khi bấm mới hiện đè lên giữa màn hình */
-}
+    .detail-overlay.open {
+      display: flex;
+    }
 
-.detail-box {
-  position: relative;
-  width: 100%;
-  max-width: 780px;
-  max-height: 88vh;
-  overflow-y: auto;
-  background: var(--white);
-  border: 3px solid var(--charcoal);
-  border-radius: 30px;
-  padding: 32px 36px;
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
-}
+    .detail-box {
+      position: relative;
+      width: 100%;
+      max-width: 780px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--white);
+      border: 3px solid var(--charcoal);
+      border-radius: 30px;
+      padding: 32px 36px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35);
+      animation: modalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
 
     @keyframes modalPop {
-      to {
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(18px) scale(0.95); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .close-btn {
@@ -275,8 +348,8 @@
     }
 
     .detail-icon-square {
-      flex: 0 0 90px;
-      height: 90px;
+      flex: 0 0 88px;
+      height: 88px;
       border: 2.5px solid var(--charcoal);
       border-radius: 20px;
       background: var(--cream);
@@ -303,7 +376,7 @@
     }
 
     .detail-titles h2 {
-      font-size: 1.65rem;
+      font-size: 1.6rem;
       font-weight: 800;
       color: var(--charcoal);
       line-height: 1.25;
@@ -349,27 +422,48 @@
     /* =========================================
        RESPONSIVE CHO ĐIỆN THOẠI / TABLET
        ========================================= */
-    @media (max-width: 768px) {
+    @media (max-width: 720px) {
+      .editorial-frame {
+        padding: 20px 14px 28px;
+      }
+
       .intro-section {
         flex-direction: column;
         text-align: center;
       }
 
-      .box-lid-label {
-        flex-direction: column;
-        gap: 6px;
-        text-align: center;
+      .box-scene {
+        height: auto;
+        padding: 16px 8px;
       }
 
-      .memory-box-inner {
+      .box-svg {
+        display: none;
+      }
+
+      .items-scattered {
+        position: static;
+        display: grid;
         grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        justify-items: center;
+        background: var(--soft-blue);
+        border: 2px dashed var(--charcoal);
+        border-radius: 24px;
+        padding: 20px 14px;
       }
 
-      .memory-box-inner .memory-tab:last-child {
-        grid-column: span 2;
-        max-width: 60%;
-        justify-self: center;
+      .memory-tab {
+        position: relative;
+        left: auto !important;
+        top: auto !important;
         width: 100%;
+        max-width: 145px;
+        height: 118px;
+      }
+
+      .memory-tab[data-pos="4"] {
+        grid-column: span 2;
       }
 
       .detail-box {
@@ -391,7 +485,7 @@
 </head>
 <body>
 
-  <div class="memory-wrapper">
+  <div class="editorial-frame">
 
     <!-- =====================================
          PHẦN 1: MASCOT & ĐOẠN DẪN
@@ -400,32 +494,49 @@
       <div class="mascot-box">
         <!-- ★ THAY MASCOT CỦA BẠN TẠI ĐÂY -->
         <img id="mascot-img"
-             src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><circle cx='60' cy='60' r='50' fill='%23DCE8E5' stroke='%23303C42' stroke-width='4'/><circle cx='44' cy='52' r='5' fill='%23303C42'/><circle cx='76' cy='52' r='5' fill='%23303C42'/><circle cx='35' cy='64' r='6' fill='%23ED83B0' opacity='0.7'/><circle cx='85' cy='64' r='6' fill='%23ED83B0' opacity='0.7'/><path d='M48 68 Q60 80 72 68' fill='none' stroke='%23303C42' stroke-width='4' stroke-linecap='round'/></svg>"
+             src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><circle cx='60' cy='60' r='50' fill='%23DCE8E5' stroke='%23303C42' stroke-width='4'/><circle cx='44' cy='52' r='5' fill='%23303C42'/><circle cx='76' cy='52' r='5' fill='%23303C42'/><circle cx='35' cy='64' r='6' fill='%23ED83B0' opacity='0.75'/><circle cx='85' cy='64' r='6' fill='%23ED83B0' opacity='0.75'/><path d='M48 68 Q60 80 72 68' fill='none' stroke='%23303C42' stroke-width='4' stroke-linecap='round'/></svg>"
              alt="Mascot minh họa" />
         <span class="mascot-label">Mascot</span>
       </div>
 
       <div class="intro-bubble">
         <!-- ★ THAY ĐOẠN VĂN GIỚI THIỆU TẠI ĐÂY -->
-        Một chiếc máy trợ thính, cuốn bách khoa toàn thư bệnh trẻ em, tập giấy vẽ, miếng băng urgo và chiếc chìa khóa. Mỗi đồ vật lưu giữ một chặng đường trưởng thành của Hiếu, cũng là dấu mốc của những năm tháng gia đình phải dành thời gian, công sức để tìm kiếm sự hỗ trợ phù hợp. Hãy ấn vào từng đồ vật trong chiếc hộp kí ức để khám phá câu chuyện.
+        Một chiếc máy trợ thính, cuốn bách khoa toàn thư bệnh trẻ em, tập giấy vẽ, miếng băng urgo và chiếc chìa khóa. Mỗi đồ vật lưu giữ một chặng đường trưởng thành của Hiếu, cũng là dấu mốc của những năm tháng gia đình phải dành thời gian, công sức để tìm kiếm sự hỗ trợ phù hợp.
       </div>
     </div>
 
     <!-- =====================================
-         PHẦN 2: CHIẾC HỘP KÍ ỨC (5 ĐỒ VẬT BÊN TRONG)
+         PHẦN 2: CHIẾC HỘP KÝ ỨC 3D & 5 ĐỒ VẬT ĐẶT LỘN XỘN
          ===================================== -->
-    <div class="memory-box-outer">
-      <div class="box-lid-label">
-        <span class="box-title">Chiếc hộp kí ức</span>
-        <span class="box-hint">✦ Ấn vào từng đồ vật để mở xem</span>
-      </div>
-      <div class="memory-box-inner" id="items-grid"></div>
+    <div class="box-stage-header">
+      <h1>Chiếc hộp ký ức</h1>
+      <p>Mỗi đồ vật lưu giữ một câu chuyện</p>
+      <span class="hint-pill">✦ Ấn vào từng đồ vật trong hộp để mở xem</span>
+    </div>
+
+    <div class="box-scene">
+      <!-- Nền chiếc hộp mở nắp 3D theo bố cục ảnh 2 -->
+      <svg class="box-svg" viewBox="0 0 800 410" preserveAspectRatio="none" aria-hidden="true">
+        <!-- Nắp hộp mở ra phía sau -->
+        <polygon points="400,58 615,58 708,185 400,145" fill="#E6D7C3" opacity="0.88" />
+        <!-- Viền ngoài miệng hộp -->
+        <polygon points="400,95 708,195 400,312 92,195" fill="#9E7B5A" />
+        <!-- Lòng hộp sâu màu trầm -->
+        <polygon points="400,126 648,196 400,278 152,196" fill="#463E38" />
+        <!-- Mặt trước trái của hộp -->
+        <polygon points="92,195 400,312 400,382 92,265" fill="#B59170" />
+        <!-- Mặt trước phải của hộp -->
+        <polygon points="708,195 400,312 400,382 708,265" fill="#967454" />
+      </svg>
+
+      <!-- 5 thẻ đồ vật lộn xộn sẽ tự render vào đây -->
+      <div class="items-scattered" id="items-grid"></div>
     </div>
 
   </div>
 
   <!-- =====================================
-       PHẦN 3: POPUP BOX THÔNG TIN (HIỆN NỔI LÊN TRÊN)
+       PHẦN 3: POPUP OVERLAY (ĐÈ LÊN TOÀN MÀN HÌNH)
        ===================================== -->
   <div class="detail-overlay" id="detail-overlay" role="dialog" aria-modal="true">
     <div class="detail-box" id="detail-box">
@@ -453,14 +564,13 @@
 
   <script>
     /* =====================================================================
-       ★ KHU VỰC DỄ THAY NỘI DUNG (5 ĐỒ VẬT TRONG CHIẾC HỘP KÍ ỨC)
+       ★ KHU VỰC DỄ THAY NỘI DUNG (5 ĐỒ VẬT TRONG CHIẾC HỘP KÝ ỨC)
        ===================================================================== */
     const memories = [
       /* 1. MÁY TRỢ THÍNH */
       {
         id: 'may-tro-thinh',
         kicker: 'Ký ức 01 • Máy trợ thính',
-        theme: 'pink',
         title: 'Máy trợ thính',
         subtitle: 'Những lần thăm khám không có lời giải',
         icon: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M35 28 C18 28 18 68 35 68 C42 68 42 56 38 48 C35 42 35 34 40 30' fill='none' stroke='%23303C42' stroke-width='5' stroke-linecap='round'/><circle cx='35' cy='68' r='8' fill='%23ED83B0' stroke='%23303C42' stroke-width='3'/><path d='M65 28 C82 28 82 68 65 68 C58 68 58 56 62 48 C65 42 65 34 60 30' fill='none' stroke='%23303C42' stroke-width='5' stroke-linecap='round'/><circle cx='65' cy='68' r='8' fill='%23ED83B0' stroke='%23303C42' stroke-width='3'/></svg>",
@@ -472,8 +582,7 @@
       {
         id: 'bach-khoa',
         kicker: 'Ký ức 02 • Bách khoa toàn thư bệnh trẻ em',
-        theme: 'teal',
-        title: 'Bách khoa toàn thư bệnh trẻ em',
+        title: 'Bách khoa toàn thư',
         subtitle: '[Điền chú thích ngắn cho mục 2]',
         icon: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='22' y='16' width='56' height='68' rx='6' fill='%23ED83B0' stroke='%23303C42' stroke-width='4'/><line x1='34' y1='16' x2='34' y2='84' stroke='%23303C42' stroke-width='4'/><rect x='42' y='32' width='26' height='8' rx='3' fill='%23F8F4EC'/></svg>",
         photo: "https://placehold.co/600x500/DCE8E5/303C42?text=Anh+ky+uc+2%0A(Bach+khoa+toan+thu)",
@@ -484,7 +593,6 @@
       {
         id: 'giay-ve',
         kicker: 'Ký ức 03 • Giấy vẽ',
-        theme: 'pink',
         title: 'Giấy vẽ',
         subtitle: '[Điền chú thích ngắn cho mục 3]',
         icon: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='24' y='18' width='52' height='64' rx='4' fill='%23FFFFFF' stroke='%23303C42' stroke-width='4'/><circle cx='46' cy='46' r='10' fill='%23ED83B0'/><path d='M32 68 L50 52 L68 68 Z' fill='%23258FA3'/></svg>",
@@ -496,7 +604,6 @@
       {
         id: 'bang-urgo',
         kicker: 'Ký ức 04 • Băng urgo',
-        theme: 'teal',
         title: 'Băng urgo',
         subtitle: '[Điền chú thích ngắn cho mục 4]',
         icon: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g transform='rotate(-45 50 50)'><rect x='16' y='36' width='68' height='28' rx='12' fill='%23DCE8E5' stroke='%23303C42' stroke-width='4'/><rect x='38' y='36' width='24' height='28' fill='%23F8F4EC' stroke='%23303C42' stroke-width='3'/></g></svg>",
@@ -508,7 +615,6 @@
       {
         id: 'chia-khoa',
         kicker: 'Ký ức 05 • Chìa khóa',
-        theme: 'pink',
         title: 'Chìa khóa',
         subtitle: '[Điền chú thích ngắn cho mục 5]',
         icon: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='34' cy='50' r='16' fill='%23ED83B0' stroke='%23303C42' stroke-width='4'/><circle cx='30' cy='50' r='5' fill='%23F8F4EC'/><path d='M50 50 L82 50 M70 50 L70 62 M80 50 L80 60' stroke='%23303C42' stroke-width='5' stroke-linecap='round'/></svg>",
@@ -518,7 +624,7 @@
     ];
 
     /* =====================================================================
-       SCRIPT XỬ LÝ MỞ POPUP & ĐÓNG POPUP VỀ HỘP KÍ ỨC BAN ĐẦU
+       SCRIPT XỬ LÝ MỞ POPUP & ĐÓNG VỀ CHIẾC HỘP KÝ ỨC
        ===================================================================== */
     const gridEl = document.getElementById('items-grid');
     const overlayEl = document.getElementById('detail-overlay');
@@ -535,9 +641,10 @@
       memories.forEach((item, index) => {
         const btn = document.createElement('button');
         btn.className = 'memory-tab';
-        btn.setAttribute('data-theme', item.theme);
+        btn.setAttribute('data-pos', index);
         btn.setAttribute('type', 'button');
         btn.innerHTML = `
+          <span class="tab-num">${index + 1}</span>
           <div class="tab-icon-wrap">
             <img src="${item.icon}" alt="${item.title}">
           </div>
@@ -573,24 +680,16 @@
       document.querySelectorAll('.memory-tab').forEach(btn => btn.classList.remove('active'));
     }
 
-    // Đóng khi bấm nút X
     closeBtnEl.addEventListener('click', closeModal);
-
-    // Đóng khi bấm ra vùng nền mờ bên ngoài box
     overlayEl.addEventListener('click', (e) => {
-      if (e.target === overlayEl) {
-        closeModal();
-      }
+      if (e.target === overlayEl) closeModal();
     });
-
-    // Đóng khi nhấn phím Esc
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && overlayEl.classList.contains('open')) {
         closeModal();
       }
     });
 
-    // Khởi tạo
     renderTabs();
   </script>
 </body>
